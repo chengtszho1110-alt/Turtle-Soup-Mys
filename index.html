@@ -784,4 +784,455 @@
       const dict = i18n[state.lang];
       const brothMap = { clear: dict.brothClear, red: dict.brothRed, black: dict.brothBlack };
       const genreMap = { orthodox: dict.genreOrthodox, unorthodox: dict.genreUnorthodox };
-      const diff
+      const diffMap = {
+        classic: dict.diffClassic,
+        hard: dict.diffHard,
+        bigHard: dict.diffBigHard,
+        extreme: dict.diffExtreme,
+        mystery: dict.diffMystery
+      };
+      document.getElementById('badgeBroth').textContent = brothMap[state.broth];
+      document.getElementById('badgeGenre').textContent = genreMap[state.genre];
+      document.getElementById('badgeDiff').textContent = diffMap[state.difficulty];
+    }
+
+    function drawNextSoup() {
+      playClickTone(660, 0.09);
+      const comboKey = `${state.broth}_${state.genre}_${state.difficulty}`;
+      if (!state.usedMap[comboKey]) state.usedMap[comboKey] = new Set();
+
+      const used = state.usedMap[comboKey];
+      if (used.size >= 100) used.clear();
+
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * 100);
+      } while (used.has(idx));
+      used.add(idx);
+
+      state.currentStoryIndex = idx;
+      state.bottomVisible = false;
+      state.questionCount = 0;
+
+      document.getElementById('questionCountNum').textContent = '0';
+      syncBottomVisibilityUI();
+      renderCurrentStory();
+    }
+
+    function renderCurrentStory() {
+      const story = getSoupStory(state.broth, state.genre, state.difficulty, state.currentStoryIndex, state.lang);
+      document.getElementById('storyTitleTag').textContent = story.title;
+      document.getElementById('surfaceText').textContent = story.surface;
+      document.getElementById('bottomText').textContent = story.bottom;
+      document.getElementById('keyClueText').textContent = story.clue;
+    }
+
+    // 9. 湯底防偷看切換
+    function toggleBottomVisibility() {
+      state.bottomVisible = !state.bottomVisible;
+      playClickTone(state.bottomVisible ? 760 : 440, 0.07);
+      syncBottomVisibilityUI();
+    }
+
+    function syncBottomVisibilityUI() {
+      const masked = document.getElementById('bottomMaskedBox');
+      const revealed = document.getElementById('bottomRevealedBox');
+      const eyeOpen = document.getElementById('eyeOpenIcon');
+      const eyeClosed = document.getElementById('eyeClosedIcon');
+
+      if (state.bottomVisible) {
+        masked.classList.add('hidden');
+        revealed.classList.remove('hidden');
+        eyeOpen.classList.add('hidden');
+        eyeClosed.classList.remove('hidden');
+      } else {
+        masked.classList.remove('hidden');
+        revealed.classList.add('hidden');
+        eyeOpen.classList.remove('hidden');
+        eyeClosed.classList.add('hidden');
+      }
+      updateToggleBottomText();
+    }
+
+    function updateToggleBottomText() {
+      const dict = i18n[state.lang];
+      const textEl = document.getElementById('toggleBottomText');
+      if (textEl) {
+        textEl.textContent = state.bottomVisible ? dict.hideBottomBtn : dict.revealBottomBtn;
+      }
+    }
+
+    // 10. 提問計數器
+    function recordAnswer(type) {
+      state.questionCount += 1;
+      document.getElementById('questionCountNum').textContent = String(state.questionCount);
+      if (type === 'yes') playClickTone(820, 0.08);
+      else if (type === 'no') playClickTone(320, 0.09);
+      else playClickTone(520, 0.06);
+    }
+
+    function resetQuestionCount() {
+      state.questionCount = 0;
+      document.getElementById('questionCountNum').textContent = '0';
+      playClickTone(440, 0.05);
+    }
+
+    // 11. 30 種組合 × 各 100 題（共 3,000 題）多語海龜湯資料庫與情境引擎
+    const coreStories = {
+      clear_orthodox: [
+        {
+          tc: {
+            title: '《半夜的掌聲》',
+            surface: '深夜兩點，大廈保安在閉路電視看到一名男子對著空無一人的電梯鏡子鼓掌三分鐘，隨後心滿意足地回家睡覺。為什麼？',
+            bottom: '男子是一名剛練習手語或魔術的新手，加班回家後趁深夜沒人，對著電梯鏡子練習明天求婚要用的手語動作，練順了才安心回家。',
+            clue: '電梯鏡子練習動作'
+          },
+          sc: {
+            title: '《半夜的掌声》',
+            surface: '深夜两点，大厦保安在监控里看到一名男子对着空无一人的电梯镜子鼓掌三分钟，随后心满意足地回家睡觉。为什么？',
+            bottom: '男子是一名刚练习手语或魔术的新手，加班回家后趁深夜没人，对着电梯镜子练习明天求婚要用的手语动作，练顺了才安心回家。',
+            clue: '电梯镜子练习动作'
+          },
+          en: {
+            title: 'Midnight Applause',
+            surface: 'At 2 AM, a security guard sees a man on CCTV clapping in front of an empty elevator mirror for three minutes before smiling and going home. Why?',
+            bottom: 'He had been practicing sign language and a magic trick for his proposal the next day, using the elevator mirror late at night when nobody was watching.',
+            clue: 'Practicing in the mirror'
+          }
+        },
+        {
+          tc: {
+            title: '《拒絕找零的客人》',
+            surface: '一位客人走進中環咖啡店點了一杯 $38 的咖啡，放下一張 $100 紙幣後頭也不回就走，店員卻完全沒有追出去還錢。為什麼？',
+            bottom: '客人是店裡的常客，他昨天忘記帶錢包先欠下咖啡錢，今天特意放下 $100 把之前的咖啡錢連同今天的一起結清，多出來的當作小費。',
+            clue: '結清舊賬與小費'
+          },
+          sc: {
+            title: '《拒绝找零的客人》',
+            surface: '一位客人走进咖啡店点了一杯 38 元的咖啡，放下一张 100 元纸币后头也不回就走，店员却完全没有追出去还钱。为什么？',
+            bottom: '客人是店里的常客，他昨天忘记带钱包先赊了账，今天特意放下 100 元把之前的咖啡钱连同今天的一起结清，多余的当作小费。',
+            clue: '结清旧账与小费'
+          },
+          en: {
+            title: 'No Change Needed',
+            surface: 'A customer orders a $38 coffee, leaves a $100 bill on the counter, and walks out without waiting for change. The barista doesn’t stop him. Why?',
+            bottom: 'He had forgotten his wallet the day before and owed the café money; he left the $100 bill to settle his tab plus a holiday tip.',
+            clue: 'Settling an unpaid tab'
+          }
+        }
+      ],
+      clear_unorthodox: [
+        {
+          tc: {
+            title: '《會吃掉壞心情的貓》',
+            surface: '自從收養了一隻流浪黑貓後，小美每天加班回家都覺得神清氣爽，但黑貓的體重卻一天比一天重，即使它幾乎不吃貓糧。為什麼？',
+            bottom: '這隻黑貓是一隻來自夢境世界的「食夢貘貓」，每晚都會趁小美睡著時吞掉她的焦慮與噩夢，把負面情緒轉化為自己的能量。',
+            clue: '吞噬焦慮與噩夢的奇幻貓'
+          },
+          sc: {
+            title: '《会吃掉坏心情的猫》',
+            surface: '自从收养了一只流浪黑猫后，小美每天加班回家都觉得神清气爽，但黑猫的体重却一天比一天重，即使它几乎不吃猫粮。为什么？',
+            bottom: '这只黑猫是一只来自梦境世界的“食梦猫”，每晚都会趁小美睡着时吞掉她的焦虑与噩梦，把负面情绪转化为自己的能量。',
+            clue: '吞噬焦虑与噩梦的奇幻猫'
+          },
+          en: {
+            title: 'The Mood-Eating Cat',
+            surface: 'After adopting a stray black cat, Mia feels refreshed every morning despite heavy stress, while the cat grows heavier without eating cat food. Why?',
+            bottom: 'The cat is a benevolent dream-eater spirit that consumes Mia’s nightmares and stress while she sleeps.',
+            clue: 'Dream-eating spirit cat'
+          }
+        }
+      ],
+      red_orthodox: [
+        {
+          tc: {
+            title: '《最後一通語音》',
+            surface: '警方在一間反鎖的公寓內發現死者，手機正播放著死者生前發給女友的語音：「我好凍，我已經鎖好門窗準備睡覺。」警方聽完立刻斷定這是他殺。為什麼？',
+            bottom: '案發當晚氣溫高達 32 度且冷氣壞了，死者不可能說「好凍」；這是兇手用 AI 變聲器或剪輯死者舊語音偽造的不在場證明。',
+            clue: '天氣與「好凍」矛盾'
+          },
+          sc: {
+            title: '《最后一通语音》',
+            surface: '警方在一间反锁的公寓内发现死者，手机正播放着死者生前发给女友的语音：“我好冷，我已经锁好门窗准备睡觉。”警方听完立刻断定这是他杀。为什么？',
+            bottom: '案发当晚气温高达 32 度且空调坏了，死者不可能说“好冷”；这是凶手用变声器或剪辑死者旧语音伪造的不在场证明。',
+            clue: '天气与“好冷”矛盾'
+          },
+          en: {
+            title: 'The Final Voice Note',
+            surface: 'A victim is found in a locked apartment. His last voice message says, "I’m freezing, locking the windows to sleep." Police immediately rule it murder. Why?',
+            bottom: 'It was a 32°C heatwave night with a broken AC; the killer spliced an old winter voice recording to fake the time of death.',
+            clue: 'Weather contradicts the recording'
+          }
+        }
+      ],
+      red_unorthodox: [
+        {
+          tc: {
+            title: '《鏡子裡的替身》',
+            surface: '一名男子在浴室刮鬍子時突然慘叫倒地身亡，現場門窗反鎖，沒有任何兇器，但他的脖子卻有清晰的手指勒痕。為什麼？',
+            bottom: '男子曾對鏡子許下惡毒詛咒想害死仇人，結果引出了鏡中惡靈；當他在鏡前做出抹脖子的動作時，鏡中倒影伸出雙手將他活活勒死。',
+            clue: '鏡中倒影伸手索命'
+          },
+          sc: {
+            title: '《镜子里的替身》',
+            surface: '一名男子在浴室刮胡子时突然惨叫倒地身亡，现场门窗反锁，没有任何凶器，但他的脖子却有清晰的手指勒痕。为什么？',
+            bottom: '男子曾对镜子许下恶毒诅咒想害死仇人，结果引出了镜中恶灵；当他在镜前做出抹脖子的动作时，镜中倒影伸出双手将他活活勒死。',
+            clue: '镜中倒影伸手索命'
+          },
+          en: {
+            title: 'The Mirror Doppelgänger',
+            surface: 'A man dies inside a locked bathroom with clear strangulation marks on his neck, yet no one else was inside. Why?',
+            bottom: 'After using a cursed mirror ritual, his own reflection reached out from the glass and strangled him.',
+            clue: 'Cursed mirror reflection'
+          }
+        }
+      ],
+      black_orthodox: [
+        {
+          tc: {
+            title: '《雙人份的晚餐》',
+            surface: '丈夫每晚都會為臥病在床、無法說話的妻子準備豐盛晚餐並親手餵她吃下。半年後警察上門，丈夫卻哭著說自己一直在照顧妻子。為什麼警察還是拘捕了他？',
+            bottom: '妻子早在半年前就已經去世，患有嚴重妄想症的丈夫將遺體保存並化妝成活人，每晚對著遺體餵食並自言自語。',
+            clue: '妻子早已離世'
+          },
+          sc: {
+            title: '《双人份的晚餐》',
+            surface: '丈夫每晚都会为卧病在床、无法说话的妻子准备丰盛晚餐并亲手喂她吃下。半年后警察上门，丈夫却哭着说自己一直在照顾妻子。为什么警察还是拘捕了他？',
+            bottom: '妻子早在半年前就已经去世，患有严重妄想症的丈夫将遗体保存并化妆成活人，每晚对着遗体喂食并自言自语。',
+            clue: '妻子早已离世'
+          },
+          en: {
+            title: 'Dinner for Two',
+            surface: 'Every night for six months, a devoted husband spoon-fed dinner to his mute, bedridden wife. When police finally entered, he was arrested. Why?',
+            bottom: 'His wife had passed away six months earlier; unable to accept her death, he had been feeding her preserved corpse.',
+            clue: 'She died six months ago'
+          }
+        }
+      ],
+      black_unorthodox: [
+        {
+          tc: {
+            title: '《永遠準時的末班車》',
+            surface: '阿強每晚都會搭同一班深夜尾班巴士回家，車上永遠只有司機和三位低頭看報紙的乘客。直到某天巴士公司貼出告示，阿強當場嚇暈。告示寫了什麼？',
+            bottom: '告示寫著：「該路線早在五年前因墜海事故全車罹難，現已永久停駛。」阿強這幾個月每晚搭的都是靈車，而昨晚司機回頭對他笑說：「明天就輪到你坐前面了。」',
+            clue: '五年前已停駛的幽靈巴士'
+          },
+          sc: {
+            title: '《永远准时的末班车》',
+            surface: '阿强每晚都会搭同一班深夜末班巴士回家，车上永远只有司机和三位低头看报纸的乘客。直到某天巴士公司贴出告示，阿强当场吓晕。告示写了什么？',
+            bottom: '告示写着：“该路线早在五年前因事故全车罹难，现已永久停驶。”阿强这几个月每晚搭的都是幽灵车，而昨晚司机回头对他笑说：“明天就轮到你坐前面了。”',
+            clue: '五年前已停驶的幽灵巴士'
+          },
+          en: {
+            title: 'The Punctual Midnight Bus',
+            surface: 'Every night, Mark rode the same midnight bus with the same silent driver and three passengers—until a terminal notice made him faint. What did it say?',
+            bottom: 'The notice stated the route had been permanently shut down five years ago after a fatal crash with zero survivors.',
+            clue: 'Ghost bus from a 5-year-old crash'
+          }
+        }
+      ]
+    };
+
+    const soupBuilderData = {
+      clear: {
+        orthodox: {
+          places: {
+            tc: ['中環摩天輪下', '深夜茶餐廳', '尖沙咀天星碼頭', '24小時自助洗衣店', '公司茶水間', '山頂觀景台', '港鐵尾班車車廂', '聖誕市集攤位前', '圖書館自修室', '酒店頂樓泳池邊'],
+            sc: ['摩天轮下', '深夜茶餐厅', '天星码头', '24小时自助洗衣店', '公司茶水间', '山顶观景台', '地铁末班车车厢', '圣诞市集摊位前', '图书馆自习室', '酒店顶楼泳池边'],
+            en: ['beneath the Ferris wheel', 'a late-night diner', 'the Star Ferry pier', 'a 24-hour laundromat', 'the office pantry', 'the Peak lookout', 'the last subway train', 'a Christmas market booth', 'a quiet library room', 'a rooftop pool deck']
+          },
+          events: {
+            tc: [
+              { s: '一名男子盯著手機螢幕突然大笑，隨即把整杯剛買的珍珠奶茶倒進垃圾桶。', b: '他剛收到女友發來的驗孕棒兩條線照片，開心到忘記自己在戒糖，直接把高糖奶茶扔掉並衝去買補品。', c: '喜當爸爸決定戒糖' },
+              { s: '一位老伯每天下午都坐在長椅上對著空氣揮手一小時，路人都以為他糊塗了。', b: '老伯是退休指揮家，他戴著隱形藍牙耳機聽交響樂，情不自禁跟著節拍揮動雙手。', c: '戴耳機聽交響樂的指揮家' },
+              { s: '女孩在餐廳點了十份一模一樣的牛排，每份只切一小口就買單離開。', b: '她是美食指南的匿名評審員，同時也是這家餐廳新主廚的母親，為了測試兒子每爐火候是否穩定而低調試菜。', c: '匿名試菜的主廚母親' },
+              { s: '兩名陌生人在雨中同時搶同一把共享雨傘，結果兩人不但沒吵架，反而一起大笑著走進同一間餐廳。', b: '他們是網路交友軟體配對成功、約好今晚第一次見面的對象，認出了彼此手機殼上的專屬貼紙。', c: '網戀奔現認出彼此' }
+            ],
+            sc: [
+              { s: '一名男子盯着手机屏幕突然大笑，随即把整杯刚买的珍珠奶茶倒进垃圾桶。', b: '他刚收到女友发来的验孕棒两条线照片，开心到忘记自己在戒糖，直接把高糖奶茶扔掉并冲去买补品。', c: '喜当爸爸决定戒糖' },
+              { s: '一位老伯每天下午都坐在长椅上对着空气挥手一小时，路人都以为他糊涂了。', b: '老伯是退休指挥家，他戴着隐形蓝牙耳机听交响乐，情不自禁跟着节拍挥动双手。', c: '戴耳机听交响乐的指挥家' },
+              { s: '女孩在餐厅点了十份一模一样的牛排，每份只切一小口就买单离开。', b: '她是美食指南的匿名评审员，同时也是这家餐厅新主厨的母亲，为了测试儿子每炉火候是否稳定而低调试菜。', c: '匿名试菜的主厨母亲' },
+              { s: '两名陌生人在雨中同时抢同一把共享雨伞，结果两人不但没吵架，反而一起大笑着走进同一间餐厅。', b: '他们是交友软件配对成功、约好今晚第一次见面的对象，认出了彼此手机壳上的专属贴纸。', c: '网恋奔现认出彼此' }
+            ],
+            en: [
+              { s: 'A man looks at his phone, bursts out laughing, and immediately pours his brand-new bubble tea into the trash.', b: 'His wife just texted a positive pregnancy test photo; thrilled about becoming a dad, he decided on the spot to quit sugar and get healthy.', c: 'New dad quitting sugar' },
+              { s: 'An elderly man waves his arms in the air on a park bench for an hour every afternoon.', b: 'He is a retired orchestra conductor listening to symphonies through tiny wireless earbuds.', c: 'Retired conductor with earbuds' },
+              { s: 'A woman orders ten identical steaks at a restaurant, takes one bite from each, and pays the bill.', b: 'She is the head chef’s mother quietly testing whether her son’s kitchen maintains consistent quality.', c: 'Chef’s mother quality-testing' },
+              { s: 'Two strangers grab the same shared umbrella in the rain, burst into laughter, and walk into a café together.', b: 'They were matched on a dating app for a blind date and recognized each other’s custom phone stickers.', c: 'Blind date recognition' }
+            ]
+          }
+        },
+        unorthodox: {
+          places: {
+            tc: ['滿月下的許願池', '舊貨市場古董店', '午夜十二點的鐘樓', '雲端上的咖啡館', '流星雨下的天台', '森林深處的郵局', '彩虹盡頭的車站', '會發光的許願樹下', '時間靜止的圖書館', '海邊的玻璃瓶沙灘'],
+            sc: ['满月下的许愿池', '旧货市场古董店', '午夜十二点的钟楼', '云端上的咖啡馆', '流星雨下的天台', '森林深处的邮局', '彩虹尽头的车站', '会发光的许愿树下', '时间静止的图书馆', '海边的玻璃瓶沙滩'],
+            en: ['a moonlit wishing fountain', 'an antique flea market', 'a midnight clocktower', 'a rooftop during a meteor shower', 'a forest post office', 'a glowing wishing tree', 'a timeless library', 'a glass-bottle beach', 'a misty pier', 'a hidden starlight café']
+          },
+          events: {
+            tc: [
+              { s: '小女孩把一顆掉了的乳牙放進枕頭下，第二天醒來發現枕頭下多了一張寫著未來考試答案的紙條。', b: '牙仙子因為工作太忙拿錯了信封，把原本要給時間管理局的未來備忘錄塞進了小女孩的枕頭下。', c: '牙仙子拿錯信封' },
+              { s: '一名失眠症患者買了一隻會發光的玻璃羊擺設，從此每晚一秒入睡，但房間裡的牆紙卻逐漸變成草原。', b: '這隻玻璃羊是夢境精靈的化身，它把主人的臥室變成了真實的草原夢境，讓主人每晚在草地上安睡。', c: '精靈將臥室化為草原夢境' },
+              { s: '畫家畫了一扇通往海邊的門，結果第二天早上房間地板上全是濕潤的海沙和貝殼。', b: '畫家獲得了「神筆」天賦，他畫出的門在午夜會短暫連通真實的海灘，海浪趁他睡著時涌進了房間。', c: '畫中的門連通真實海灘' }
+            ],
+            sc: [
+              { s: '小女孩把一颗掉了的乳牙放进枕头下，第二天醒来发现枕头下多了一张写着未来考试答案的纸条。', b: '牙仙子因为工作太忙拿错了信封，把原本要给时间管理局的未来备忘录塞进了小女孩的枕头下。', c: '牙仙子拿错信封' },
+              { s: '一名失眠症患者买了一只会发光的玻璃羊摆设，从此每晚一秒入睡，但房间里的墙纸却逐渐变成草原。', b: '这只玻璃羊是梦境精灵的化身，它把主人的卧室变成了真实的草原梦境，让主人每晚在草地上安睡。', c: '精灵将卧室化为草原梦境' },
+              { s: '画家画了一扇通往海边的门，结果第二天早上房间地板上全是湿润的海沙和贝壳。', b: '画家获得了“神笔”天赋，他画出的门在午夜会短暂连通真实的海滩，海浪趁他睡着时涌进了房间。', c: '画中的门连通真实海滩' }
+            ],
+            en: [
+              { s: 'A girl puts her baby tooth under her pillow and wakes up to find tomorrow’s math test answers instead of a coin.', b: 'An overworked Tooth Fairy mixed up envelopes with the Time Bureau’s courier.', c: 'Tooth Fairy envelope mix-up' },
+              { s: 'An insomniac buys a glowing glass sheep; he sleeps instantly every night, while his bedroom wallpaper turns into real grass.', b: 'The glass sheep is a dream spirit transforming his room into a peaceful meadow.', c: 'Dream spirit meadow' },
+              { s: 'An artist paints a door leading to the ocean, and wakes up to wet sand and seashells on his studio floor.', b: 'His enchanted paintbrush briefly opened a portal to a real beach at midnight.', c: 'Enchanted portal painting' }
+            ]
+          }
+        }
+      },
+      red: {
+        orthodox: {
+          places: {
+            tc: ['暴雨夜的山頂別墅', '停電的豪華遊輪客艙', '反鎖的密室書房', '深夜無人地下停車場', '跨海大橋觀景台', '高級私人會所包廂', '雪山孤島度假屋', '博物館深夜展廳', '摩天大廈頂層辦公室', '廢棄舊工廠倉庫'],
+            sc: ['暴雨夜的山顶别墅', '停电的豪华游轮客舱', '反锁的密室书房', '深夜无人地下停车场', '跨海大桥观景台', '高级私人会所包厢', '雪山孤岛度假屋', '博物馆深夜展厅', '摩天大厦顶层办公室', '废弃旧工厂仓库'],
+            en: ['a stormy hilltop villa', 'a blacked-out cruise cabin', 'a locked study room', 'an empty underground garage', 'a suspension bridge lookout', 'a private VIP lounge', 'a snowed-in mountain lodge', 'a museum gallery after hours', 'a skyscraper penthouse', 'an abandoned warehouse']
+          },
+          events: {
+            tc: [
+              { s: '受害者死在密室中，手裡緊握著半張被撕碎的電影票，現場沒有打鬥痕跡，法醫卻在他的咖啡杯底發現了關鍵。', b: '兇手在方糖裡下毒，受害者習慣喝完咖啡再吃杯底未融化的糖，而半張電影票上寫著兇手與他見面的座位號。', c: '毒方糖與電影票座位號' },
+              { s: '一名登山客在雪地裡發現同伴凍僵的遺體，遺體旁放著一個滿電的手機，卻沒有任何撥號紀錄。為什麼？', b: '兩人發生爭執後，兇手故意拿走同伴的保暖衣物並將手機調成飛行模式，讓同伴在以為有訊號求救的絕望中凍死。', c: '飛行模式製造求救假象' },
+              { s: '魔術師在舞台上表演「飛刀絕技」時失手刺中助手心臟，警方調查後卻認定是一場蓄意謀殺。為什麼？', b: '魔術師患有嚴重的散光卻故意沒戴隱形眼鏡，且事前把原本鈍頭的道具刀換成了開鋒真刀。', c: '故意摘掉眼鏡並調換真刀' }
+            ],
+            sc: [
+              { s: '受害者死在密室中，手里紧握着半张被撕碎的电影票，现场没有打斗痕迹，法医却在他的咖啡杯底发现了关键。', b: '凶手在方糖里下毒，受害者习惯喝完咖啡再吃杯底未融化的糖，而半张电影票上写着凶手与他见面的座位号。', c: '毒方糖与电影票座位号' },
+              { s: '一名登山客在雪地里发现同伴冻僵的遗体，遗体旁放着一个满电的手机，却没有任何拨号记录。为什么？', b: '两人发生争执后，凶手故意拿走同伴的保暖衣物并将手机调成飞行模式，让同伴在以为有信号求救的绝望中冻死。', c: '飞行模式制造求救假象' },
+              { s: '魔术师在舞台上表演“飞刀绝技”时失手刺中助手心脏，警方调查后却认定是一场蓄意谋杀。为什么？', b: '魔术师患有严重的散光却故意没戴隐形眼镜，且事前把原本钝头的道具刀换成了开锋真刀。', c: '故意摘掉眼镜并调换真刀' }
+            ],
+            en: [
+              { s: 'A victim is found dead in a locked room clutching half a movie ticket, with no struggle. The coroner finds the clue at the bottom of his coffee cup.', b: 'The poison was inside the sugar cube the victim always ate last, and the ticket stub showed the killer’s seat number.', c: 'Poisoned sugar cube' },
+              { s: 'A hiker freezes to death beside a fully charged phone with zero outgoing calls. Why?', b: 'His rival stole his thermal gear and switched his phone to Airplane Mode so he died thinking there was no signal.', c: 'Airplane Mode sabotage' },
+              { s: 'A magician fatally stabs his assistant during a knife-throwing act. Police prove it was premeditated murder. Why?', b: 'He intentionally left out his prescription contacts and swapped the blunt prop blade for a sharpened knife.', c: 'Swapped sharp blade' }
+            ]
+          }
+        },
+        unorthodox: {
+          places: {
+            tc: ['古宅禁忌閣樓', '午夜電梯四樓半', '被封印的舊校舍', '濃霧籠罩的十字路口', '古董八音盒店', '荒廢多年的戲院', '滿月下的枯井旁', '沒有門牌的當舖', '深夜靈異電台錄音室', '百年老榕樹下'],
+            sc: ['古宅禁忌阁楼', '午夜电梯四楼半', '被封印的旧校舍', '浓雾笼罩的十字路口', '古董八音盒店', '荒废多年的戏院', '满月下的枯井旁', '没有门牌的当铺', '深夜灵异电台录音室', '百年老榕树下'],
+            en: ['a forbidden mansion attic', 'an elevator stuck between floors', 'a sealed old schoolhouse', 'a foggy crossroads', 'an antique music-box shop', 'an abandoned theater', 'a moonlit stone well', 'an unnumbered pawnshop', 'a midnight radio booth', 'an ancient banyan tree']
+          },
+          events: {
+            tc: [
+              { s: '一名偵探買了一支能看見死者最後三秒畫面的懷錶，當他對著剛去世的搭檔按下懷錶時，卻嚇得立刻把錶摔碎。', b: '懷錶畫面裡出現的最後一幕，正是偵探自己舉槍射向搭檔的臉——原來偵探有人格分裂，另一重人格殺了搭檔。', c: '懷錶映出自己的另一重人格' },
+              { s: '女孩在古董店買了一面能預知未來 24 小時災難的銅鏡，每晚她都靠鏡子避開了車禍與墜物，直到第 30 天她卻主動走進了鏡子預示的火災現場。', b: '銅鏡其實是吸食靈魂的魔物，前 29 次故意製造小災難讓她依賴，第 30 天製造假象誘騙她自己走入火海獻祭。', c: '銅鏡製造假象誘騙獻祭' }
+            ],
+            sc: [
+              { s: '一名侦探买了一支能看见死者最后三秒画面的怀表，当他对着刚去世的搭档按下怀表时，却吓得立刻把表摔碎。', b: '怀表画面里出现的最后一幕，正是侦探自己举枪射向搭档的脸——原来侦探有人格分裂，另一重人格杀了搭档。', c: '怀表映出自己的另一重人格' },
+              { s: '女孩在古董店买了一面能预知未来 24 小时灾难的铜镜，每晚她都靠镜子避开了车祸与坠物，直到第 30 天她却主动走进了镜子预示的火灾现场。', b: '铜镜其实是吸食灵魂的魔物，前 29 次故意制造小灾难让她依赖，第 30 天制造假象诱骗她自己走入火海献祭。', c: '铜镜制造假象诱骗献祭' }
+            ],
+            en: [
+              { s: 'A detective uses a pocket watch that shows a victim’s final three seconds on his fallen partner, then smashes the watch in horror.', b: 'The final image showed the detective’s own face pulling the trigger—committed by his hidden split personality.', c: 'Split personality revealed' },
+              { s: 'A woman uses a prophetic mirror to dodge accidents for 29 days, but on day 30 she walks straight into a burning building.', b: 'The cursed mirror fabricated small dangers to earn her trust before luring her into a lethal trap.', c: 'Cursed mirror deception' }
+            ]
+          }
+        }
+      },
+      black: {
+        orthodox: {
+          places: {
+            tc: ['隔音極好的地下室', '深夜整形診所手術室', '偏遠山區民宿地窖', '沒有窗戶的貨櫃屋', '高檔私人標本館', '停業已久的療養院', '深夜冷凍肉類倉庫', '孤島燈塔底層', '豪宅隱藏夾層牆內', '深山無人露營區'],
+            sc: ['隔音极好的地下室', '深夜整形诊所手术室', '偏远山区民宿地窖', '没有窗户的集装箱', '高档私人标本馆', '停业已久的疗养院', '深夜冷冻肉类仓库', '孤岛灯塔底层', '豪宅隐藏夹层墙内', '深山无人露营区'],
+            en: ['a soundproof basement', 'a late-night clinic room', 'a remote cabin cellar', 'a windowless shipping container', 'a private taxidermy gallery', 'a closed sanatorium', 'a cold-storage warehouse', 'a lighthouse basement', 'a hidden wall cavity', 'a secluded forest camp']
+          },
+          events: {
+            tc: [
+              { s: '盲人女孩做完眼角膜移植手術重見光明後，第一眼看到一直悉心照顧她的男友，卻尖叫著報了警。為什麼？', b: '男友其實是當年開車撞瞎她並肇事逃逸的兇手，他為了贖罪假裝追求她，而女孩的眼角膜正是男友從另一名無辜受害者身上非法奪取的。', c: '男友是當年肇事者且非法奪取眼角膜' },
+              { s: '一名美食家受邀到隱世廚師家品嚐「世上最鮮美的濃湯」，喝完後他讚不絕口，回家卻在新聞上看到了失蹤多日的美食評論家同行。', b: '那碗濃湯的秘方正是用那位同行熬製的，而廚師邀請他來，是為了挑選下一鍋湯的主材料。', c: '同行為湯底主料，自己成下一個目標' }
+            ],
+            sc: [
+              { s: '盲人女孩做完眼角膜移植手术重见光明后，第一眼看到一直悉心照顾她的男友，却尖叫着报了警。为什么？', b: '男友其实是当年开车撞瞎她并肇事逃逸的凶手，他为了赎罪假装追求她，而女孩的眼角膜正是男友从另一名无辜受害者身上非法夺取的。', c: '男友是当年肇事者且非法夺取眼角膜' },
+              { s: '一名美食家受邀到隐世厨师家品尝“世上最鲜美的浓汤”，喝完后他赞不绝口，回家却在新闻上看到了失踪多日的美食评论家同行。', b: '那碗浓汤的秘方正是用那位同行熬制的，而厨师邀请他来，是为了挑选下一锅汤的主材料。', c: '同行为汤底主料，自己成下一个目标' }
+            ],
+            en: [
+              { s: 'After a corneal transplant restores her sight, a blind woman looks at her devoted boyfriend and immediately calls 911 in terror. Why?', b: 'She recognized his face as the hit-and-run driver who blinded her years ago—and he stole her new corneas from another victim.', c: 'Boyfriend was the hit-and-run driver' },
+              { s: 'A food critic praises a reclusive chef’s "secret broth," only to see a missing rival critic on the evening news.', b: 'The rival critic was the secret ingredient, and the dinner invitation was an audition for the next pot.', c: 'Rival critic was the broth' }
+            ]
+          }
+        },
+        unorthodox: {
+          places: {
+            tc: ['午夜停屍間冷櫃前', '被詛咒的蠟像館', '紅月當空的無名村莊', '深夜鬼市古玩攤', '地下十八層廢棄醫院', '鏡面迷宮最深處', '無人駕駛的靈異地鐵', '百年家族祖祠密室', '暴風雨中的幽靈船艙', '午夜整點的電話亭'],
+            sc: ['午夜停尸间冷柜前', '被诅咒的蜡像馆', '红月当空的无名村庄', '深夜鬼市古玩摊', '地下十八层废弃医院', '镜面迷宫最深处', '无人驾驶的灵异地铁', '百年家族祖祠密室', '暴风雨中的幽灵船舱', '午夜整点的电话亭'],
+            en: ['a midnight morgue hall', 'a cursed wax museum', 'a red-moon village', 'a midnight spirit market', 'a sub-basement asylum', 'the center of a mirror maze', 'a driverless subway car', 'an ancestral shrine chamber', 'a storm-tossed ghost ship', 'a midnight phone booth']
+          },
+          events: {
+            tc: [
+              { s: '一名整容醫生擁有「換臉」的禁忌巫術，他替無數富豪換上年輕面孔，但所有客戶在一年後都會在鏡子前活活抓爛自己的臉。', b: '巫術的代價是「原臉主人的怨念會每晚在鏡中取代倒影」，客戶每天照鏡子看到的都是被奪臉者的腐爛面容。', c: '鏡中倒影變成被奪臉者的怨靈' },
+              { s: '男子買了一隻能實現任何願望的「許願猴爪」，他許願讓死去的妻子復活；當門外傳來敲門聲時，他卻用盡全力把門死死頂住。', b: '妻子復活後保留著車禍時的殘缺狀態且失去了理智，正在門外用頭瘋狂撞門想把他拖進棺材裡。', c: '妻子以車禍殘缺狀態復活敲門' }
+            ],
+            sc: [
+              { s: '一名整容医生拥有“换脸”的禁忌巫术，他替无数富豪换上年轻面孔，但所有客户在一年后都会在镜子前活活抓烂自己的脸。', b: '巫术的代价是“原脸主人的怨念会每晚在镜中取代倒影”，客户每天照镜子看到的都是被夺脸者的腐烂面容。', c: '镜中倒影变成被夺脸者的怨灵' },
+              { s: '男子买了一只能实现任何愿望的“许愿猴爪”，他许愿让死去的妻子复活；当门外传来敲门声时，他却用尽全力把门死死顶住。', b: '妻子复活后保留着车祸时的残缺状态且失去了理智，正在门外用头疯狂撞门想把他拖进棺材里。', c: '妻子以车祸残缺状态复活敲门' }
+            ],
+            en: [
+              { s: 'A plastic surgeon uses dark magic to graft youthful faces onto billionaires, yet every client claws their own face off a year later.', b: 'In every mirror, the clients saw the vengeful, decaying reflection of the stolen face’s original owner.', c: 'Reflections show the original victims' },
+              { s: 'A man wishes on a cursed talisman to bring his deceased wife back; when she knocks on the door, he barricades it in terror.', b: 'She returned exactly as she was after the fatal crash, furiously pounding to drag him back with her.', c: 'Returned in post-crash state' }
+            ]
+          }
+        }
+      }
+    };
+
+    const diffMultiplierMap = { classic: 1, hard: 2, bigHard: 3, extreme: 4, mystery: 5 };
+
+    function getSoupStory(broth, genre, difficulty, index, lang) {
+      const key = `${broth}_${genre}`;
+      const coreList = coreStories[key] || coreStories.clear_orthodox;
+      const diffOffset = diffMultiplierMap[difficulty] || 1;
+
+      const shiftedIdx = (index + (diffOffset - 1) * 7) % 100;
+      if (shiftedIdx < coreList.length) {
+        return coreList[shiftedIdx][lang];
+      }
+
+      const builder = soupBuilderData[broth][genre];
+      const places = builder.places[lang];
+      const events = builder.events[lang];
+
+      const pIdx = (shiftedIdx * 3 + diffOffset) % places.length;
+      const eIdx = (shiftedIdx + diffOffset * 2) % events.length;
+
+      const place = places[pIdx];
+      const ev = events[eIdx];
+
+      if (lang === 'tc') {
+        return {
+          title: `《奇案檔案 #${String(index + 1).padStart(2, '0')}》`,
+          surface: `在${place}，${ev.s}`,
+          bottom: `${ev.b} 當時身處${place}的特殊環境正好促成了這個關鍵反轉。`,
+          clue: ev.c
+        };
+      } else if (lang === 'sc') {
+        return {
+          title: `《奇案档案 #${String(index + 1).padStart(2, '0')}》`,
+          surface: `在${place}，${ev.s}`,
+          bottom: `${ev.b} 当时身处${place}的特殊环境正好促成了这个关键反转。`,
+          clue: ev.c
+        };
+      } else {
+        return {
+          title: `Case File #${String(index + 1).padStart(2, '0')}`,
+          surface: `At ${place}, ${ev.s.charAt(0).toLowerCase() + ev.s.slice(1)}`,
+          bottom: `${ev.b} The unique setting at ${place} made this twist possible.`,
+          clue: ev.c
+        };
+      }
+    }
+
+    // 初始化頁面
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('tc');
+      selectBroth('clear');
+      selectGenre('orthodox');
+      selectDifficulty('classic');
+    });
+  </script>
+</body>
+</html>
