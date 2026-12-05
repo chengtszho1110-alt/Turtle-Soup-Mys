@@ -47,7 +47,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 深海藍星輝與水波紋質感（與 /aquaparty01 保持一致家族視覺） */
     .aqua-bg-pattern {
       background:
         radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
@@ -55,7 +54,6 @@
         linear-gradient(180deg, #040D1A 0%, #07172E 50%, #040D1A 100%);
     }
 
-    /* 玻璃擬態金邊卡片 */
     .glass-gold-card {
       background: linear-gradient(145deg, rgba(14, 37, 68, 0.86), rgba(6, 19, 38, 0.94));
       backdrop-filter: blur(14px);
@@ -64,7 +62,6 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(247, 231, 180, 0.18);
     }
 
-    /* 香檳金漸層按鈕 */
     .btn-champagne {
       background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B08922 100%);
       color: #051124;
@@ -76,7 +73,6 @@
       transform: scale(0.97);
     }
 
-    /* 卡片浮現動畫 */
     .fade-slide-up {
       animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -144,10 +140,9 @@
     </svg>
   </div>
 
-  <!-- 置頂導覽列：返回 www.aqua-bark.com + /aquaparty06 標識 + 說明按鈕 + 三語切換 -->
+  <!-- 置頂導覽列 -->
   <header class="sticky top-0 z-40 bg-abyss/90 backdrop-blur-md border-b border-gold/25 px-3 py-2.5">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-1.5">
-      <!-- 返回官網按鈕 -->
       <a href="https://www.aqua-bark.com" target="_blank" rel="noopener noreferrer"
          class="inline-flex items-center gap-1 text-xs text-gold-light hover:text-gold transition px-2.5 py-1.5 rounded-full border border-gold/30 bg-deepsea/80 shrink-0">
         <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -156,13 +151,11 @@
         <span data-i18n="backHome">官網</span>
       </a>
 
-      <!-- 中央品牌與路徑標識 -->
       <div class="flex flex-col items-center text-center">
         <span class="font-serifDisplay text-xs sm:text-sm tracking-[0.18em] text-gold font-bold">AQUA BARK 海櫞</span>
         <span id="routeBadge" class="text-[10px] tracking-widest text-gold-light/60 font-mono">/aquaparty06</span>
       </div>
 
-      <!-- 右側：說明按鈕 + 繁/簡/英切換 -->
       <div class="flex items-center gap-1.5 shrink-0">
         <button onclick="openGuideModal()"
                 class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-gold/45 bg-gold/15 text-gold-light hover:bg-gold/25 text-xs font-medium transition">
@@ -189,7 +182,7 @@
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/40 bg-gold/10 text-gold-light text-xs tracking-widest mb-2">
         <span>CARD 06</span>
         <span>•</span>
-        <span>LATERAL THINKING MYSTERY</span>
+        <span>600 CASES • 100 PER COMBO</span>
       </div>
       <h1 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-light tracking-wide"
           data-i18n="gameTitle">
@@ -203,7 +196,6 @@
     <!-- ==================== 畫面一：條件篩選與開局設定 ==================== -->
     <section id="setupScreen" class="space-y-4 fade-slide-up">
 
-      <!-- 步驟 1：選擇湯底尺度（清湯 / 紅湯 / 黑湯） -->
       <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
@@ -234,7 +226,6 @@
         </div>
       </div>
 
-      <!-- 步驟 2：選擇世界觀設定（本格 / 變格） -->
       <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
@@ -258,7 +249,6 @@
         </div>
       </div>
 
-      <!-- 步驟 3：選擇難度等級（經典題 / 難 / 大難 / 特難 / 盲盒奇案） -->
       <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
@@ -292,7 +282,6 @@
         </div>
       </div>
 
-      <!-- 熬湯開局按鈕 -->
       <button onclick="startSoupGame()" class="btn-champagne w-full py-4 rounded-2xl text-base sm:text-lg tracking-wider shadow-gold-strong flex items-center justify-center gap-2">
         <span data-i18n="startBtn">開始熬湯 • 抽取奇案</span>
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -304,7 +293,6 @@
     <!-- ==================== 畫面二：海龜湯遊戲主畫面 ==================== -->
     <section id="gameScreen" class="hidden flex-1 flex flex-col justify-between space-y-4 fade-slide-up">
 
-      <!-- 頂部當前條件標籤列 + 返回重選 -->
       <div class="flex items-center justify-between gap-2 glass-gold-card rounded-xl px-3.5 py-2.5">
         <div class="flex flex-wrap items-center gap-1.5">
           <span id="badgeBroth" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold/20 text-gold-light border border-gold/40">清湯</span>
@@ -316,7 +304,6 @@
         </button>
       </div>
 
-      <!-- 湯面卡片（所有人都可以看） -->
       <div class="glass-gold-card rounded-2xl p-5 space-y-3 border-gold/50">
         <div class="flex items-center justify-between border-b border-gold/20 pb-2.5">
           <div class="flex items-center gap-2">
@@ -335,7 +322,6 @@
         </div>
       </div>
 
-      <!-- 湯底專屬保密區（僅限 1 位湯主查看，預設完全遮罩防偷看） -->
       <div class="glass-gold-card rounded-2xl p-4 sm:p-5 border border-rose-400/40 bg-gradient-to-b from-deepsea/95 to-abyss/95 space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -355,7 +341,6 @@
           </button>
         </div>
 
-        <!-- 遮罩提示狀態 -->
         <div id="bottomMaskedBox" onclick="toggleBottomVisibility()"
              class="cursor-pointer rounded-xl border border-dashed border-rose-400/40 bg-abyss/80 py-6 px-4 text-center space-y-1 hover:border-rose-400/70 transition">
           <p class="text-xs sm:text-sm font-semibold text-rose-200/90" data-i18n="maskedWarning">
@@ -366,7 +351,6 @@
           </p>
         </div>
 
-        <!-- 湯底真相內容（點擊後展開） -->
         <div id="bottomRevealedBox" class="hidden rounded-xl border border-rose-400/50 bg-rose-950/35 p-4 space-y-2.5 fade-slide-up">
           <p id="bottomText" class="text-sm sm:text-base leading-relaxed text-rose-100">
             湯底載入中...
@@ -378,7 +362,6 @@
         </div>
       </div>
 
-      <!-- 湯主互動助手：提問計數 + 「是 / 否 / 無關」快捷反饋 + 下一題 -->
       <div class="glass-gold-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between text-xs">
           <span class="text-slate-300" data-i18n="questionCounterLabel">已提問次數：</span>
@@ -388,7 +371,6 @@
           </div>
         </div>
 
-        <!-- 湯主快捷回答按鈕（點擊自動增加提問次數並發出提示音效） -->
         <div class="grid grid-cols-3 gap-2">
           <button onclick="recordAnswer('yes')"
                   class="py-2.5 rounded-xl border border-emerald-400/50 bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-200 font-bold text-xs sm:text-sm active:scale-95 transition">
@@ -412,10 +394,9 @@
     </section>
   </main>
 
-  <!-- ==================== 說明頁面 Modal（完整顯示括號內容與規則） ==================== -->
+  <!-- ==================== 說明頁面 Modal ==================== -->
   <div id="guideModal" class="hidden fixed inset-0 z-50 bg-abyss/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="glass-gold-card rounded-3xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-5 border-gold/60 shadow-gold-strong fade-slide-up">
-      <!-- 頂部標題與關閉 -->
       <div class="flex items-center justify-between border-b border-gold/25 pb-3">
         <div class="flex items-center gap-2">
           <span class="text-xl">📜</span>
@@ -429,7 +410,6 @@
         </button>
       </div>
 
-      <!-- 一、遊戲基本玩法 -->
       <div class="space-y-2">
         <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideRuleHeading">一、基本玩法（一人看湯底，眾人猜真相）</h3>
         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="guideRuleBody">
@@ -440,7 +420,6 @@
         </p>
       </div>
 
-      <!-- 二、湯底尺度分類 -->
       <div class="space-y-2.5">
         <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideBrothHeading">二、湯底尺度分類</h3>
         <div class="space-y-2 text-xs sm:text-sm">
@@ -465,7 +444,6 @@
         </div>
       </div>
 
-      <!-- 三、推理類型設定 -->
       <div class="space-y-2.5">
         <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideGenreHeading">三、推理類型設定</h3>
         <div class="space-y-2 text-xs sm:text-sm">
@@ -484,7 +462,6 @@
         </div>
       </div>
 
-      <!-- 四、難度說明 -->
       <div class="space-y-1.5">
         <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideDiffHeading">四、難度分級</h3>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="guideDiffDesc">
@@ -503,9 +480,8 @@
     <p>© 2026 AQUA BARK 海櫞 • <a href="https://www.aqua-bark.com" target="_blank" class="text-gold-light hover:underline">www.aqua-bark.com</a></p>
   </footer>
 
-  <!-- ==================== 核心邏輯：湯面與湯底完全自洽的題庫引擎 ==================== -->
+  <!-- ==================== 核心邏輯：6 大組合各 100 題（共 600 題）題庫引擎 ==================== -->
   <script>
-    // ---------------- 設備驗證密碼設定（關閉分頁或重新開啟一律需重新驗證） ----------------
     const VALID_TOKENS = ["aqua-bark-k9m4-p7x2-v8q5-07"];
     const AUTH_STORAGE_KEY = "aquabark_token";
 
@@ -565,10 +541,8 @@
 
     function initAuth() {
       lockAuthGate(true);
-
       const urlTk = (getUrlParam("token") || "").trim();
       if (!urlTk) return;
-
       if (VALID_TOKENS.includes(urlTk)) {
         unlockAuthGate();
       } else {
@@ -578,34 +552,29 @@
     }
 
     window.addEventListener("pageshow", (event) => {
-      if (event.persisted) {
-        initAuth();
-      }
+      if (event.persisted) initAuth();
     });
     window.addEventListener("pagehide", () => lockAuthGate(true));
     window.addEventListener("beforeunload", () => lockAuthGate(true));
 
-    // 1. 路徑顯示處理
     (function initRouteDisplay() {
       const path = window.location.pathname;
       const badge = document.getElementById('routeBadge');
       badge.textContent = (path && path.includes('aquaparty06')) ? path : '/aquaparty06';
     })();
 
-    // 2. 全域狀態
     const state = {
-      lang: 'tc', // 'tc' | 'sc' | 'en'
-      broth: 'clear', // 'clear' | 'red' | 'black'
-      genre: 'orthodox', // 'orthodox' | 'unorthodox'
-      difficulty: 'classic', // 'classic' | 'hard' | 'bigHard' | 'extreme' | 'mystery'
+      lang: 'tc',
+      broth: 'clear',
+      genre: 'orthodox',
+      difficulty: 'classic',
       bottomVisible: false,
       questionCount: 0,
       caseCounter: 0,
       currentStory: null,
-      usedIdsByPool: {} // poolKey -> Set(story.id)
+      usedIdsByPool: {}
     };
 
-    // 3. 三語字典 (繁體 / 簡體 / English)
     const i18n = {
       tc: {
         backHome: '官網',
@@ -771,7 +740,6 @@
       }
     };
 
-    // 4. 輕量合成音效（無外部依賴）
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playClickTone(freq = 560, duration = 0.06) {
       try {
@@ -798,7 +766,6 @@
       });
     }
 
-    // 5. 語言切換
     function setLanguage(lang) {
       state.lang = lang;
       ['tc', 'sc', 'en'].forEach(code => {
@@ -831,7 +798,6 @@
       }
     }
 
-    // 6. 說明彈窗控制
     function openGuideModal() {
       playClickTone(640, 0.08);
       document.getElementById('guideModal').classList.remove('hidden');
@@ -841,7 +807,6 @@
       document.getElementById('guideModal').classList.add('hidden');
     }
 
-    // 7. 條件按鈕選擇
     function selectBroth(val) {
       state.broth = val;
       playClickTone(540);
@@ -882,7 +847,6 @@
       });
     }
 
-    // 8. 開始遊戲與切換題目
     function startSoupGame() {
       playClickTone(720, 0.12);
       document.getElementById('setupScreen').classList.add('hidden');
@@ -919,11 +883,10 @@
       document.getElementById('badgeDiff').textContent = diffText;
     }
 
-    // 9. 完整且湯面/湯底完全自洽的題庫
-    const COMPLETE_STORIES = [
-      // ---------------- 清湯 + 本格 ----------------
+    // ==================== 建立 6 大組合各 100 題（共 600 題） ====================
+    const SEED_STORIES = [
       {
-        id: 'co_1', broth: 'clear', genre: 'orthodox', difficulty: 'classic',
+        id: 'co_seed_1', broth: 'clear', genre: 'orthodox', difficulty: 'classic',
         tc: {
           title: '《半夜的掌聲》',
           surface: '深夜兩點，大廈管理員在閉路電視看到一名男子對著空無一人的電梯鏡子鼓掌三分鐘，隨後心滿意足地回家睡覺。為什麼？',
@@ -944,114 +907,7 @@
         }
       },
       {
-        id: 'co_2', broth: 'clear', genre: 'orthodox', difficulty: 'classic',
-        tc: {
-          title: '《拒絕找零的客人》',
-          surface: '一位客人走進咖啡店點了一杯 $38 的咖啡，放下一張 $100 紙幣後頭也不回就走，店員卻完全沒有追出去還錢。為什麼？',
-          bottom: '客人是店裡的常客，昨天忘記帶錢包先欠下咖啡錢；今天他特意放下 $100 連同昨天的欠款一起結清，多出來的當作小費。',
-          clue: '結清昨日欠款並留小費'
-        },
-        sc: {
-          title: '《拒绝找零的客人》',
-          surface: '一位客人走进咖啡店点了一杯 38 元的咖啡，放下一张 100 元纸币后头也不回就走，店员却完全没有追出去还钱。为什么？',
-          bottom: '客人是店里的常客，昨天忘记带钱包先赊了账；今天他特意放下 100 元连同昨天的欠款一起结清，多余的当作小费。',
-          clue: '结清昨日欠款并留小费'
-        },
-        en: {
-          title: 'No Change Needed',
-          surface: 'A customer orders a $38 coffee, leaves a $100 bill, and walks out without waiting for change. The barista doesn’t chase after him. Why?',
-          bottom: 'He had forgotten his wallet the day before and owed the café; he left $100 to cover both tabs plus a tip.',
-          clue: 'Settling yesterday’s tab'
-        }
-      },
-      {
-        id: 'co_3', broth: 'clear', genre: 'orthodox', difficulty: 'hard',
-        tc: {
-          title: '《倒掉的珍珠奶茶》',
-          surface: '一名男子盯著手機螢幕突然大笑，隨即把整杯剛買的珍珠奶茶倒進垃圾桶。為什麼？',
-          bottom: '他剛收到伴侶發來的驗孕棒兩條線照片，開心到立刻決定戒糖並改買健康補品，於是把剛買的高糖奶茶直接倒掉。',
-          clue: '得知將當爸媽立刻戒糖'
-        },
-        sc: {
-          title: '《倒掉的珍珠奶茶》',
-          surface: '一名男子盯着手机屏幕突然大笑，随即把整杯刚买的珍珠奶茶倒进垃圾桶。为什么？',
-          bottom: '他刚收到伴侣发来的验孕棒两条线照片，开心到立刻决定戒糖并改买健康补品，于是把刚买的高糖奶茶直接倒掉。',
-          clue: '得知将当爸妈立刻戒糖'
-        },
-        en: {
-          title: 'Tossing the Bubble Tea',
-          surface: 'A man looks at his phone, bursts out laughing, and immediately pours his brand-new bubble tea into the trash. Why?',
-          bottom: 'He just received a positive pregnancy test photo and decided on the spot to quit sugar and buy healthier food.',
-          clue: 'Quitting sugar after big news'
-        }
-      },
-      {
-        id: 'co_4', broth: 'clear', genre: 'orthodox', difficulty: 'hard',
-        tc: {
-          title: '《對空氣揮手的老伯》',
-          surface: '每天下午，一位老伯都會坐在公園長椅上對著空氣揮手一小時，路人都以為他糊塗了。為什麼？',
-          bottom: '老伯是退休交響樂指揮家，他戴著隱形耳機聽交響樂，情不自禁跟著樂曲節拍比劃指揮手勢。',
-          clue: '戴耳機聽交響樂指揮'
-        },
-        sc: {
-          title: '《对空气挥手的老伯》',
-          surface: '每天下午，一位老伯都会坐在公园长椅上对着空气挥手一小时，路人都以为他糊涂了。为什么？',
-          bottom: '老伯是退休交响乐指挥家，他戴着隐形耳机听交响乐，情不自禁跟着乐曲节拍比划指挥手势。',
-          clue: '戴耳机听交响乐指挥'
-        },
-        en: {
-          title: 'Conducting Thin Air',
-          surface: 'Every afternoon, an elderly man sits on a park bench waving his arms in the air for an hour while passersby think he’s confused. Why?',
-          bottom: 'He is a retired orchestra conductor listening to a symphony through tiny earbuds and conducting along to the beat.',
-          clue: 'Conducting to earbuds music'
-        }
-      },
-      {
-        id: 'co_5', broth: 'clear', genre: 'orthodox', difficulty: 'bigHard',
-        tc: {
-          title: '《十份只吃一口的牛排》',
-          surface: '女孩在餐廳點了十份一模一樣的牛排，每份只切一小口就買單離開。為什麼？',
-          bottom: '她是這家餐廳新主廚的母親，為了確認兒子在忙碌時每一爐煎出來的熟度與火候是否一致，才點了十份逐一試吃。',
-          clue: '測試每爐火候的主廚母親'
-        },
-        sc: {
-          title: '《十份只吃一口的牛排》',
-          surface: '女孩在餐厅点了十份一模一样的牛排，每份只切一小口就买单离开。为什么？',
-          bottom: '她是这家餐厅新主厨的母亲，为了确认儿子在忙碌时每一炉煎出来的熟度与火候是否一致，才点了十份逐一试吃。',
-          clue: '测试每炉火候的主厨母亲'
-        },
-        en: {
-          title: 'One Bite of Ten Steaks',
-          surface: 'A woman orders ten identical steaks at a restaurant, takes one small bite from each, and pays the bill. Why?',
-          bottom: 'She is the new head chef’s mother quietly checking whether his kitchen cooks evenly across batches.',
-          clue: 'Chef’s mother quality check'
-        }
-      },
-      {
-        id: 'co_6', broth: 'clear', genre: 'orthodox', difficulty: 'extreme',
-        tc: {
-          title: '《雨傘下的笑聲》',
-          surface: '暴雨中，兩名陌生人在街角同時搶同一把共享雨傘，結果兩人不但沒吵架，反而一起大笑著走進同一間餐廳。為什麼？',
-          bottom: '他們是交友軟體配對成功、約好今晚第一次見面的對象，原本還在煩惱怎麼認出彼此，卻在搶傘時看到對方手機殼上的專屬暗號貼紙。',
-          clue: '網戀見面認出彼此'
-        },
-        sc: {
-          title: '《雨伞下的笑声》',
-          surface: '暴雨中，两名陌生人在街角同时抢同一把共享雨伞，结果两人不但没吵架，反而一起大笑着走进同一间餐厅。为什么？',
-          bottom: '他们是交友软件配对成功、约好今晚第一次见面的对象，原本还在烦恼怎么认出彼此，却在抢伞时看到对方手机壳上的专属暗号贴纸。',
-          clue: '网恋见面认出彼此'
-        },
-        en: {
-          title: 'Laughing Under One Umbrella',
-          surface: 'In a downpour, two strangers reach for the same shared umbrella—and instead of arguing, laugh together and walk into a restaurant. Why?',
-          bottom: 'They were meeting for a blind date and recognized each other from matching custom stickers on their phone cases.',
-          clue: 'Blind date recognition'
-        }
-      },
-
-      // ---------------- 清湯 + 變格 ----------------
-      {
-        id: 'cu_1', broth: 'clear', genre: 'unorthodox', difficulty: 'classic',
+        id: 'cu_seed_1', broth: 'clear', genre: 'unorthodox', difficulty: 'classic',
         tc: {
           title: '《枕頭下的未來考卷》',
           surface: '小女孩把一顆掉了的乳牙放進枕頭下，第二天醒來卻發現一張寫著明天考試答案的紙條。為什麼？',
@@ -1072,72 +928,7 @@
         }
       },
       {
-        id: 'cu_2', broth: 'clear', genre: 'unorthodox', difficulty: 'hard',
-        tc: {
-          title: '《會發光的玻璃羊》',
-          surface: '一名長期失眠的人買了一隻會發光的玻璃羊擺設，從此每晚一秒入睡，但臥室牆紙卻逐漸變成綠油油的草原。為什麼？',
-          bottom: '這隻玻璃羊是夢境精靈的化身，它把臥室變成了真實的草原夢境，讓主人每晚躺在草地上安穩入睡。',
-          clue: '夢境精靈化出草原'
-        },
-        sc: {
-          title: '《会发光的玻璃羊》',
-          surface: '一名长期失眠的人买了一只会发光的玻璃羊摆设，从此每晚一秒入睡，但卧室墙纸却逐渐变成绿油油的草原。为什么？',
-          bottom: '这只玻璃羊是梦境精灵的化身，它把卧室变成了真实的草原梦境，让主人每晚躺在草地上安稳入睡。',
-          clue: '梦境精灵化出草原'
-        },
-        en: {
-          title: 'The Glowing Glass Sheep',
-          surface: 'An insomniac buys a glowing glass sheep; he falls asleep instantly every night while his bedroom wallpaper turns into grass. Why?',
-          bottom: 'The glass sheep is a dream spirit turning his room into a peaceful meadow at night.',
-          clue: 'Dream spirit meadow'
-        }
-      },
-      {
-        id: 'cu_3', broth: 'clear', genre: 'unorthodox', difficulty: 'bigHard',
-        tc: {
-          title: '《通往海邊的畫門》',
-          surface: '畫家在畫布上畫了一扇通往海邊的門，第二天早上畫室地板上卻全是濕潤的海沙和貝殼。為什麼？',
-          bottom: '畫家擁有神筆天賦，他畫出的門在午夜會短暫連通真實海灘，海浪趁他睡著時涌進了畫室。',
-          clue: '畫門短暫連通真實海灘'
-        },
-        sc: {
-          title: '《通往海边的画门》',
-          surface: '画家在画布上画了一扇通往海边的门，第二天早上画室地板上却全是湿润的海沙和贝壳。为什么？',
-          bottom: '画家拥有神笔天赋，他画出的门在午夜会短暂连通真实海滩，海浪趁他睡着时涌进了画室。',
-          clue: '画门短暂连通真实海滩'
-        },
-        en: {
-          title: 'A Painted Ocean Door',
-          surface: 'An artist paints a door to the ocean and wakes up to wet sand and seashells across his studio floor. Why?',
-          bottom: 'His enchanted brush briefly opened a midnight portal to a real beach while he slept.',
-          clue: 'Portal to a real beach'
-        }
-      },
-      {
-        id: 'cu_4', broth: 'clear', genre: 'unorthodox', difficulty: 'extreme',
-        tc: {
-          title: '《只收笑聲的信箱》',
-          surface: '巷口有一個老舊信箱，投入信件不會寄出，但只要對著它開懷大笑，隔天就會收到一張明信片。為什麼？',
-          bottom: '這是童話精靈開設的「快樂兌換信箱」，收集人類的笑聲作為能量，並回寄來自奇幻世界的明信片。',
-          clue: '用笑聲兌換童話明信片'
-        },
-        sc: {
-          title: '《只收笑声的信箱》',
-          surface: '巷口有一个老旧信箱，投入信件不会寄出，但只要对着它开怀大笑，隔天就会收到一张明信片。为什么？',
-          bottom: '这是童话精灵开设的“快乐兑换信箱”，收集人类的笑声作为能量，并回寄来自奇幻世界的明信片。',
-          clue: '用笑声兑换童话明信片'
-        },
-        en: {
-          title: 'The Laughter Mailbox',
-          surface: 'An old mailbox doesn’t send letters, yet laughing into it brings a postcard the next morning. Why?',
-          bottom: 'A fairy mailbox trades human laughter for postcards from a storybook realm.',
-          clue: 'Laughter traded for postcards'
-        }
-      },
-
-      // ---------------- 紅湯 + 本格 ----------------
-      {
-        id: 'ro_1', broth: 'red', genre: 'orthodox', difficulty: 'classic',
+        id: 'ro_seed_1', broth: 'red', genre: 'orthodox', difficulty: 'classic',
         tc: {
           title: '《最後一通語音》',
           surface: '警方在一間反鎖的公寓內發現死者，手機正播放死者生前發給女友的語音：「我好凍，我已經鎖好門窗準備睡覺。」警方聽完卻立刻斷定這是他殺。為什麼？',
@@ -1154,76 +945,11 @@
           title: 'The Final Voice Note',
           surface: 'A victim lies in a locked apartment while a voice note plays: "I’m freezing, locking up for bed." Police immediately call it murder. Why?',
           bottom: 'It was a 32°C heatwave with broken AC; the killer spliced an old winter clip to fake the timeline.',
-          clue: 'Heatwave contradicts "freezing"'
+          clue: 'Heatwave contradicts freezing'
         }
       },
       {
-        id: 'ro_2', broth: 'red', genre: 'orthodox', difficulty: 'hard',
-        tc: {
-          title: '《飛行模式的手機》',
-          surface: '登山客在雪地裡發現同伴凍僵的遺體，遺體旁放著一部滿電手機，卻沒有任何撥號紀錄。為什麼？',
-          bottom: '兩人發生爭執後，兇手故意拿走同伴的保暖衣物並把手機調成飛行模式，讓同伴在以為無法求救的絕望中凍死。',
-          clue: '手機被調成飛行模式'
-        },
-        sc: {
-          title: '《飞行模式的手机》',
-          surface: '登山客在雪地里发现同伴冻僵的遗体，遗体旁放着一部满电手机，却没有任何拨号记录。为什么？',
-          bottom: '两人发生争执后，凶手故意拿走同伴的保暖衣物并把手机调成飞行模式，让同伴在以为无法求救的绝望中冻死。',
-          clue: '手机被调成飞行模式'
-        },
-        en: {
-          title: 'Airplane Mode Sabotage',
-          surface: 'A hiker freezes to death in the snow beside a fully charged phone with zero outgoing calls. Why?',
-          bottom: 'After an argument, his rival took his thermal gear and switched the phone to Airplane Mode so he died thinking there was no signal.',
-          clue: 'Phone set to Airplane Mode'
-        }
-      },
-      {
-        id: 'ro_3', broth: 'red', genre: 'orthodox', difficulty: 'bigHard',
-        tc: {
-          title: '《飛刀魔術的真相》',
-          surface: '魔術師在舞台上表演「飛刀絕技」時失手刺中助手心臟，警方調查後卻認定是一場蓄意謀殺。為什麼？',
-          bottom: '魔術師患有嚴重散光卻故意沒戴隱形眼鏡，且事前把原本鈍頭的道具刀換成了開鋒真刀。',
-          clue: '故意摘鏡並換成真刀'
-        },
-        sc: {
-          title: '《飞刀魔术的真相》',
-          surface: '魔术师在舞台上表演“飞刀绝技”时失手刺中助手心脏，警方调查后却认定是一场蓄意谋杀。为什么？',
-          bottom: '魔术师患有严重散光却故意没戴隐形眼镜，且事前把原本钝头的道具刀换成了开锋真刀。',
-          clue: '故意摘镜并换成真刀'
-        },
-        en: {
-          title: 'Swapped Prop Blade',
-          surface: 'A magician fatally stabs his assistant during a knife-throwing act, and police prove premeditated murder. Why?',
-          bottom: 'He left out his contacts despite severe astigmatism and swapped the blunt prop blade for a sharpened knife.',
-          clue: 'No contacts and sharpened blade'
-        }
-      },
-      {
-        id: 'ro_4', broth: 'red', genre: 'orthodox', difficulty: 'extreme',
-        tc: {
-          title: '《咖啡杯底的方糖》',
-          surface: '受害者死在密室中，手裡緊握著半張被撕碎的電影票，現場沒有打鬥痕跡，法醫卻在咖啡杯底找到關鍵線索。為什麼？',
-          bottom: '兇手在方糖裡下毒，受害者習慣喝完咖啡再吃杯底未融化的糖；而半張電影票上寫著兇手與他見面的座位號。',
-          clue: '毒方糖與座位號線索'
-        },
-        sc: {
-          title: '《咖啡杯底的方糖》',
-          surface: '受害者死在密室中，手里紧握着半张被撕碎的电影票，现场没有打斗痕迹，法医却在咖啡杯底找到关键线索。为什么？',
-          bottom: '凶手在方糖里下毒，受害者习惯喝完咖啡再吃杯底未融化的糖；而半张电影票上写着凶手与他见面的座位号。',
-          clue: '毒方糖与座位号线索'
-        },
-        en: {
-          title: 'Poisoned Sugar Cube',
-          surface: 'A victim dies in a locked room holding half a torn movie ticket, with the key clue found at the bottom of a coffee cup. Why?',
-          bottom: 'Poison was inside the undissolved sugar cube eaten last, and the ticket showed the killer’s seat number.',
-          clue: 'Poisoned sugar and ticket seat'
-        }
-      },
-
-      // ---------------- 紅湯 + 變格 ----------------
-      {
-        id: 'ru_1', broth: 'red', genre: 'unorthodox', difficulty: 'classic',
+        id: 'ru_seed_1', broth: 'red', genre: 'unorthodox', difficulty: 'classic',
         tc: {
           title: '《鏡子裡的替身》',
           surface: '一名男子在浴室刮鬍子時突然慘叫倒地身亡，現場門窗反鎖，沒有任何兇器，但他的脖子卻有清晰的手指勒痕。為什麼？',
@@ -1244,72 +970,7 @@
         }
       },
       {
-        id: 'ru_2', broth: 'red', genre: 'unorthodox', difficulty: 'hard',
-        tc: {
-          title: '《映出兇手的懷錶》',
-          surface: '偵探買了一支能看見死者最後三秒畫面的懷錶，當他對著剛去世的搭檔按下懷錶時，卻嚇得立刻把錶摔碎。為什麼？',
-          bottom: '懷錶畫面裡出現的最後一幕，正是偵探自己舉槍射向搭檔的臉——原來偵探有人格分裂，另一重人格殺了搭檔。',
-          clue: '分裂人格下的行兇畫面'
-        },
-        sc: {
-          title: '《映出凶手的怀表》',
-          surface: '侦探买了一支能看见死者最后三秒画面的怀表，当他对着刚去世的搭档按下怀表时，却吓得立刻把表摔碎。为什么？',
-          bottom: '怀表画面里出现的最后一幕，正是侦探自己举枪射向搭档的脸——原来侦探有人格分裂，另一重人格杀了搭档。',
-          clue: '分裂人格下的行兇畫面'
-        },
-        en: {
-          title: 'The Watch’s Final Frame',
-          surface: 'A detective uses a pocket watch showing a victim’s final three seconds on his fallen partner, then smashes it in horror. Why?',
-          bottom: 'The final frame showed the detective himself pulling the trigger—committed by a hidden split personality.',
-          clue: 'Split personality revealed'
-        }
-      },
-      {
-        id: 'ru_3', broth: 'red', genre: 'unorthodox', difficulty: 'bigHard',
-        tc: {
-          title: '《第 30 天的預知銅鏡》',
-          surface: '女孩在古董店買了一面能預知未來 24 小時災難的銅鏡，靠它躲過多次意外，第 30 天卻主動走進銅鏡預示的火災現場。為什麼？',
-          bottom: '銅鏡其實是吸食靈魂的魔物，前 29 次故意製造小災難讓她依賴，第 30 天製造假象誘騙她自己走入火海獻祭。',
-          clue: '魔鏡設局誘騙獻祭'
-        },
-        sc: {
-          title: '《第 30 天的预知铜镜》',
-          surface: '女孩在古董店买了一面能预知未来 24 小时灾难的铜镜，靠它躲过多次意外，第 30 天却主动走进铜镜预示的火灾现场。为什么？',
-          bottom: '铜镜其实是吸食灵魂的魔物，前 29 次故意制造小灾难让她依赖，第 30 天制造假象诱骗她自己走入火海献祭。',
-          clue: '魔镜设局诱骗献祭'
-        },
-        en: {
-          title: 'Day 30 Mirror Trap',
-          surface: 'A woman uses a prophetic mirror to dodge accidents for 29 days, then walks straight into a fire it foretold on day 30. Why?',
-          bottom: 'A soul-draining entity faked minor dangers to earn her trust before luring her into a trap.',
-          clue: 'Prophetic mirror trap'
-        }
-      },
-      {
-        id: 'ru_4', broth: 'red', genre: 'unorthodox', difficulty: 'extreme',
-        tc: {
-          title: '《只重播最後一秒的留聲機》',
-          surface: '深夜的古董店裡，留聲機突然自己轉動，播放出的不是音樂，而是十年前失蹤者的最後一句求救聲。為什麼？',
-          bottom: '留聲機被怨念附身，每當有人貪圖不義之財靠近，就會重現當年受害者的臨終瞬間作為警告。',
-          clue: '古董留聲機重現臨終聲音'
-        },
-        sc: {
-          title: '《只重播最后一秒的留声机》',
-          surface: '深夜的古董店里，留声机突然自己转动，播放出的不是音乐，而是十年前失踪者的最后一句求救声。为什么？',
-          bottom: '留声机被怨念附身，每当有人贪图不义之财靠近，就会重现当年受害者的临终瞬间作为警告。',
-          clue: '古董留声机重现临终声音'
-        },
-        en: {
-          title: 'The Haunted Gramophone',
-          surface: 'Late at night, a gramophone spins on its own and plays a missing person’s final cry for help instead of music. Why?',
-          bottom: 'Bound by lingering resentment, it replays past victims’ final moments whenever greedy hands draw near.',
-          clue: 'Gramophone replays final moments'
-        }
-      },
-
-      // ---------------- 黑湯 + 本格（第五冊） ----------------
-      {
-        id: 'bo_1', broth: 'black', genre: 'orthodox', difficulty: 'classic',
+        id: 'bo_seed_1', broth: 'black', genre: 'orthodox', difficulty: 'classic',
         tc: {
           title: '《雙人份的晚餐》',
           surface: '丈夫每晚都會為臥病在床、無法說話的妻子準備豐盛晚餐並親手餵食；半年後警察上門，丈夫卻哭喊自己一直在照顧妻子。為什麼警察還是拘捕了他？',
@@ -1330,324 +991,7 @@
         }
       },
       {
-        id: 'bo_2', broth: 'black', genre: 'orthodox', difficulty: 'hard',
-        tc: {
-          title: '《重見光明後的尖叫》',
-          surface: '盲人女孩做完眼角膜移植手術重見光明後，第一眼看到一直悉心照顧她的男友，卻尖叫著報了警。為什麼？',
-          bottom: '男友其實是當年開車撞瞎她並肇事逃逸的人，他假意贖罪追求她，而女孩的眼角膜正是他非法奪取自另一名受害者。',
-          clue: '男友是肇事者且非法奪取眼角膜'
-        },
-        sc: {
-          title: '《重见光明后的尖叫》',
-          surface: '盲人女孩做完眼角膜移植手术重见光明后，第一眼看到一直悉心照顾她的男友，却尖叫着报了警。为什么？',
-          bottom: '男友其实是当年开车撞瞎她并肇事逃逸的人，他假意赎罪追求她，而女孩的眼角膜正是他非法夺取自另一名受害者。',
-          clue: '男友是肇事者且非法夺取眼角膜'
-        },
-        en: {
-          title: 'Sight Restored in Terror',
-          surface: 'After a corneal transplant restores her sight, a woman looks at her devoted boyfriend and screams for police. Why?',
-          bottom: 'He was the hit-and-run driver who blinded her years ago—and stole her corneas from another victim.',
-          clue: 'Boyfriend’s hit-and-run and theft'
-        }
-      },
-      {
-        id: 'bo_3', broth: 'black', genre: 'orthodox', difficulty: 'bigHard',
-        tc: {
-          title: '《秘方濃湯與失蹤同行》',
-          surface: '一名美食家受邀到隱世廚師家品嚐「世上最鮮美的濃湯」，喝完後讚不絕口，回家卻在新聞看到失蹤多日的美食評論家同行。為什麼？',
-          bottom: '那碗濃湯的秘方正是用那位同行熬製的，而廚師邀請他來，是為了挑選下一鍋湯的主材料。',
-          clue: '同行成湯底，自己成下一個目標'
-        },
-        sc: {
-          title: '《秘方浓汤与失踪同行》',
-          surface: '一名美食家受邀到隐世厨师家品尝“世上最鲜美的浓汤”，喝完后赞不绝口，回家却在新闻看到失踪多日的美食评论家同行。为什么？',
-          bottom: '那碗浓汤的秘方正是用那位同行熬制的，而厨师邀请他来，是为了挑选下一锅汤的主材料。',
-          clue: '同行成汤底，自己成下一个目标'
-        },
-        en: {
-          title: 'The Secret Broth',
-          surface: 'A food critic praises a reclusive chef’s "finest soup," only to see a missing rival critic on the evening news. Why?',
-          bottom: 'The rival critic was the broth’s secret ingredient, and the dinner was an audition for the next pot.',
-          clue: 'Missing critic was the broth'
-        }
-      },
-      {
-        id: 'bo_4', broth: 'black', genre: 'orthodox', difficulty: 'extreme',
-        tc: {
-          title: '《冰箱裡的備份零件》',
-          surface: '一名患有罕見疾病的人在醫院突然康復，醫生卻在他的私人冷凍櫃裡發現了多份與他高度匹配的器官冷凍樣本。為什麼？',
-          bottom: '他利用權勢與黑市綁架失蹤者並摘取器官保存，以備自己病情惡化時隨時移植。',
-          clue: '冷凍櫃藏有非法器官樣本'
-        },
-        sc: {
-          title: '《冰箱里的备份零件》',
-          surface: '一名患有罕见疾病的人在医院突然康复，医生却在他的私人冷冻柜里发现了多份与他高度匹配的器官冷冻样本。为什么？',
-          bottom: '他利用权势与黑市绑架失踪者并摘取器官保存，以备自己病情恶化时随时移植。',
-          clue: '冷冻柜藏有非法器官样本'
-        },
-        en: {
-          title: 'Spare Parts on Ice',
-          surface: 'A patient with a rare condition makes a sudden recovery, yet doctors find matched organ samples in his private freezer. Why?',
-          bottom: 'He had been hoarding illicitly harvested tissues in case his condition worsened.',
-          clue: 'Illicit samples in a freezer'
-        }
-      },
-      {
-        id: 'bo_5_1', broth: 'black', genre: 'orthodox', difficulty: 'classic',
-        tc: {
-          title: '《墳前的車資》',
-          surface: '深夜下著大雨,計程車司機載到一名穿白衣的長髮女子,她報了地址後一路沉默。到了目的地,後座卻空無一人,椅墊上只留下一張濕透的紙鈔。她去了哪裡?',
-          bottom: '司機收的是一張冥紙。女子多年前在同一個雨夜於該路段車禍身亡,此後每逢雨夜,她的亡魂便會攔車回「家」。計程車司機能載到亡魂,是因為那晚他車上的後照鏡綁了白布,那是亡者認得的路標。冥紙是她的車資,也是提醒:這趟載的不是活人。',
-          clue: '雨夜後照鏡白布與濕冥紙'
-        },
-        sc: {
-          title: '《坟前的车资》',
-          surface: '深夜下着大雨,计程车司机载到一名穿白衣的长发女子,她报了地址后一路沉默。到了目的地,后座却空无一人,椅垫上只留下一张湿透的纸钞。她去了哪里?',
-          bottom: '司机收的是一张冥纸。女子多年前在同一个雨夜于该路段车祸身亡,此后每逢雨夜,她的亡魂便会拦车回“家”。计程车司机能载到亡魂,是因为那晚他车上的后视镜绑了白布,那是亡者认得的路标。冥纸是她的车资,也是提醒:这趟载的不是活人。',
-          clue: '雨夜后视镜白布与湿冥纸'
-        },
-        en: {
-          title: 'Fare by the Grave',
-          surface: 'In a heavy rainstorm, a cab driver picks up a silent woman in white; at the drop-off, the backseat is empty except for a soaked bill. Where did she go?',
-          bottom: 'It was hell money from a ghost who died there on a rainy night; the white cloth on the mirror guided her.',
-          clue: 'Hell money and mirror cloth'
-        }
-      },
-      {
-        id: 'bo_5_2', broth: 'black', genre: 'orthodox', difficulty: 'classic',
-        tc: {
-          title: '《不存在的十三樓》',
-          surface: '一棟大樓沒有十三樓,電梯按鈕也從十二樓直接跳到十四樓。某天深夜加班,男子卻發現電梯在十三樓停下,門緩緩打開,外頭站著一個提著公事包、西裝燒焦的人。他該不該走出去?',
-          bottom: '這棟大樓二十年前發生大火,十三樓整層燒毀,事後電梯樓層被改號,缺號被保留下來。規則是:每逢火災當晚的同一時刻,電梯會照舊停在原本的十三樓,讓那層的亡魂搭電梯下班。踏出去就會被留在那一層,直到下一次同一時刻;不出去、按關門,電梯才會回到活人的樓層。',
-          clue: '火災舊十三樓與按關門'
-        },
-        sc: {
-          title: '《不存在的十三楼》',
-          surface: '一栋大楼没有十三楼,电梯按钮也从十二楼直接跳到十四楼。某天深夜加班,男子却发现电梯在十三楼停下,门缓缓打开,外头站着一个提着公事包、西装烧焦的人。他该不该走出去?',
-          bottom: '这栋大楼二十年前发生大火,十三楼整层烧毁,事后电梯楼层被改号,缺号被保留下来。规则是:每逢火灾当晚的同一时刻,电梯会照旧停在原本的十三楼,让那层的亡魂搭电梯下班。踏出去就会被留在那一层,直到下一次同一时刻;不出去、按关门,电梯才会回到活人的楼层。',
-          clue: '火灾旧十三楼与按关门'
-        },
-        en: {
-          title: 'The Missing Thirteenth Floor',
-          surface: 'A building skips floor 13, yet late one night the elevator stops there and opens to a man in a scorched suit. Should he step out?',
-          bottom: 'Floor 13 burned down twenty years ago; stepping out traps you until the same hour, so stay in and press close.',
-          clue: 'Burned 13th floor, stay inside'
-        }
-      },
-      {
-        id: 'bo_5_3', broth: 'black', genre: 'orthodox', difficulty: 'classic',
-        tc: {
-          title: '《慢半拍的鏡子》',
-          surface: '女子發現浴室的鏡子近來慢了半拍:她抬手,鏡中的自己隔了一瞬才跟著抬手。她把鏡子拆下丟掉,隔天卻在垃圾場看見那面鏡子掛得好好的,鏡裡的她正對著自己笑。這是怎麼回事?',
-          bottom: '鏡子是兩個世界的窗,鏡裡住著一個「同步者」,必須模仿鏡外的人,動作永遠慢半拍。被丟棄的鏡子不會消失,它會自己找到下一個願意看它的人。當鏡中的動作不再慢半拍,就代表同步者已經學會了這個人的樣子,接下來牠要走出鏡子,換掉鏡外的那一個。',
-          clue: '同步者模仿與不再慢半拍'
-        },
-        sc: {
-          title: '《慢半拍的镜子》',
-          surface: '女子发现浴室的镜子近来慢了半拍:她抬手,镜中的自己隔了一瞬才跟着抬手。她把镜子拆下丢掉,隔天却在垃圾场看见那面镜子挂得好好的,镜里的她正对着自己笑。这是怎么回事?',
-          bottom: '镜子是两个世界的窗,镜里住着一个“同步者”,必须模仿镜外的人,动作永远慢半拍。被丢弃的镜子不会消失,它会自己找到下一个愿意看它的人。当镜中的动作不再慢半拍,就代表同步者已经学会了这个人的样子,接下来牠要走出镜子,换掉镜外的那一个。',
-          clue: '同步者模仿与不再慢半拍'
-        },
-        en: {
-          title: 'The Delayed Mirror',
-          surface: 'A woman’s mirror reflection lags behind her movements, and after she discards it, she sees it hanging at the dump smiling at her. Why?',
-          bottom: 'A mimic inside the mirror learns her movements; once no longer delayed, it steps out to replace her.',
-          clue: 'Mimic catching up to replace her'
-        }
-      },
-      {
-        id: 'bo_5_4', broth: 'black', genre: 'orthodox', difficulty: 'classic',
-        tc: {
-          title: '《多出來的人》',
-          surface: '畢業旅行拍合照,十個同學排排站好,洗出來的照片卻有十一個人。多出來的那個人站在最右邊,臉被頭髮遮住,穿著和其中一位同學一模一樣的衣服。那位同學隔天就失蹤了。發生什麼事?',
-          bottom: '拍合照時,若有人在心裡默默想念已故的親友,亡者會被「邀請」入鏡,站在思念者旁邊,這是相片裡多一個人的由來。但被拍到的若是替身而非亡者,它會記住照片裡另一個人的模樣。規則很簡單:照片裡多一個人,就代表現場少一個人,被頂替的那位從此不在任何合照裡。',
-          clue: '替身入鏡頂替少一個人'
-        },
-        sc: {
-          title: '《多出来的人》',
-          surface: '毕业旅行拍合照,十个同学排排站好,洗出来的照片却有十一个人。多出来的那个人站在最右边,脸被头发遮住,穿着和其中一位同学一模一样的衣服。那位同学隔天就失踪了。发生什么事?',
-          bottom: '拍合照时,若有人在心里默默想念已故的亲友,亡者会被“邀请”入镜,站在思念者旁边,这是相片里多一个人的由来。但被拍到的若是替身而非亡者,它会记住照片里另一个人的模样。规则很简单:照片里多一个人,就代表现场少一个人,被顶替的那位从此不在任何合照里。',
-          clue: '替身入镜顶替少一个人'
-        },
-        en: {
-          title: 'One Extra in the Photo',
-          surface: 'A group photo of ten classmates develops with eleven people, and the classmate matching the extra’s outfit vanishes the next day. Why?',
-          bottom: 'A stand-in took the place of the missing classmate, who disappears from all future group photos.',
-          clue: 'Stand-in replaces missing classmate'
-        }
-      },
-      {
-        id: 'bo_5_5', broth: 'black', genre: 'orthodox', difficulty: 'classic',
-        tc: {
-          title: '《第四下敲門》',
-          surface: '旅館老闆交代新來的櫃檯:客人敲門三下要應,敲四下絕對不能開。某夜一名房客來敲門,前三下很輕,第四下卻像有人用整個身體撞門。櫃檯該怎麼辦?',
-          bottom: '這間旅館的老規矩來自三十年前的一場意外:一名房客死在房裡,第七天回到自己房間,卻被鎖在門外,只能一下一下撞門。敲三下是活人,敲到第四下,代表門外站的已經不是活人。開門,它會住進來;不開,牠天亮就走。櫃檯只要安靜等到雞叫,什麼都不必做。',
-          clue: '前三下活人第四下非人，等天亮'
-        },
-        sc: {
-          title: '《第四下敲门》',
-          surface: '旅馆老板交代新来的柜台:客人敲门三下要应,敲四下绝对不能开。某夜一名房客来敲门,前三下很轻,第四下却像有人用整个身体撞门。柜台该怎么办?',
-          bottom: '这间旅馆的老规矩来自三十年前的一场意外:一名房客死在房里,第七天回到自己房间,却被锁在门外,只能一下一下撞门。敲三下是活人,敲到第四下,代表门外站的已经不是活人。开门,它会住进来;不开,牠天亮就走。柜台只要安静等到鸡叫,什么都不必做。',
-          clue: '前三下活人第四下非人，等天亮'
-        },
-        en: {
-          title: 'The Fourth Knock',
-          surface: 'A hotel clerk is told to answer three knocks but never four; one night a fourth slam shakes the door. What should the clerk do?',
-          bottom: 'Three knocks are living guests, four means a dead guest returned; stay quiet until dawn without opening.',
-          clue: 'Wait quietly until dawn'
-        }
-      },
-      {
-        id: 'bo_5_6', broth: 'black', genre: 'orthodox', difficulty: 'classic',
-        tc: {
-          title: '《屋頂上的腳步》',
-          surface: '男人住在公寓頂樓,樓上就是屋頂,沒有加蓋。可是每到凌晨三點,天花板上總會傳來有人來回踱步的聲音,偶爾還伴著椅子拖動。他上屋頂看過,什麼都沒有。那是什麼聲音?',
-          bottom: '這棟公寓的前屋主在頂樓加蓋了一間房,後來違建被拆,屋主也在拆屋那天失足墜樓。規則是:被拆掉的空間不會真的消失,它留在原本的位置,只是活人看不見。每到屋主墜樓的那一刻,他就會回到那間看不見的房間,來回走著等妻子回來,他生前每晚都在等門。',
-          clue: '已拆違建空間與前屋主等門'
-        },
-        sc: {
-          title: '《屋顶上的脚步》',
-          surface: '男人住在公寓顶楼,楼上就是屋顶,没有加盖。可是每到凌晨三点,天花板上总会传来有人来回踱步的声音,偶尔还伴着椅子拖动。他上屋顶看过,什么都没有。那是什么声音?',
-          bottom: '这栋公寓的前屋主在顶楼加盖了一间房,后来违建被拆,屋主也在拆屋那天失足坠楼。规则是:被拆掉的空间不会真的消失,它留在原本的位置,只是活人看不见。每到屋主坠楼的那一刻,他就会回到那间看不见的房间,来回走著等妻子回来,他生前每晚都在等门。',
-          clue: '已拆违建空间与前屋主等门'
-        },
-        en: {
-          title: 'Footsteps Above the Top Floor',
-          surface: 'A top-floor resident hears pacing and a chair scraping above him at 3 AM, though only an empty roof is there. What is it?',
-          bottom: 'A demolished illegal room still lingers invisibly where the former owner paces waiting for his wife.',
-          clue: 'Invisible demolished room'
-        }
-      },
-      {
-        id: 'bo_5_7', broth: 'black', genre: 'orthodox', difficulty: 'classic',
-        tc: {
-          title: '《不會熄的蠟燭》',
-          surface: '奶奶過世後,家裡照習俗在靈前點了一對白蠟燭。頭七那晚,家人明明把燭火吹熄了,轉身再回頭,兩根蠟燭又都亮著。一連三晚都如此。這是怎麼回事?',
-          bottom: '那是引路燭,不是照明用的。規矩是:亡者在頭七前要循著燭火找到回家的路,火一熄,路就斷了,所以燭火會自己重新點起來。家人該做的是讓它燒到頭七結束、自然燃盡,中間不能吹熄,也不能用別的火去接,接錯火,回來的就不是自家的人。',
-          clue: '頭七引路燭不可吹熄或接錯火'
-        },
-        sc: {
-          title: '《不会熄的蜡烛》',
-          surface: '奶奶过世后,家里照习俗在灵前点了一对白蜡烛。头七那晚,家人明明把烛火吹熄了,转身再回头,两根蜡烛又都亮着。一连三晚都如此。这是怎么回事?',
-          bottom: '那是引路烛,不是照明用的。规矩是:亡者在头七前要循着烛火找到回家的路,火一熄,路就断了,所以烛火会自己重新点起来。家人该做的是让它烧到头七结束、自然燃尽,中间不能吹熄,也不能用别的火去接,接错火,回来的就不是自家的人。',
-          clue: '头七引路烛不可吹熄或接错火'
-        },
-        en: {
-          title: 'Candles That Won’t Stay Out',
-          surface: 'White candles before a deceased grandmother’s memorial relight themselves after being blown out on the seventh-day vigil. Why?',
-          bottom: 'They guide her spirit home; blowing them out or relighting from the wrong flame risks inviting outsiders.',
-          clue: 'Spirit-guiding candles'
-        }
-      },
-      {
-        id: 'bo_5_8', broth: 'black', genre: 'orthodox', difficulty: 'classic',
-        tc: {
-          title: '《第三聲呼喚》',
-          surface: '山村的老人都叮囑小孩:晚上走山路,聽到有人叫你名字,前兩聲可以應,第三聲千萬別回頭。一名返鄉的青年不信邪,第三聲時轉了頭,結果再也沒有下山。他遇見了什麼?',
-          bottom: '山裡有一種會學人說話的東西,牠靠記住人的聲音來找人。規則是:第一聲牠還在遠處模仿,第二聲牠已經靠近,第三聲時牠就站在你正後方。回頭,等於把自己的臉交給牠看;被看清楚長相的人,牠會一路跟著回家,家人卻只覺得那人近來怪怪的。',
-          clue: '第三聲站在正後方，回頭被記臉'
-        },
-        sc: {
-          title: '《第三声呼唤》',
-          surface: '山村的老人都叮嘱小孩:晚上走山路,听到有人叫你名字,前两声可以应,第三声千万别回头。一名返乡的青年不信邪,第三声时转了头,结果再也没有下山。他遇见了什么?',
-          bottom: '山里有一种会学人说话的东西,牠靠记住人的声音来找人。规则是:第一声牠还在远处模仿,第二声牠已经靠近,第三声时牠就站在你正后方。回头,等于把自己的脸交给牠看;被看清楚长相的人,牠会一路跟着回家,家人却只觉得那人近来怪怪的。',
-          clue: '第三声站在正后方，回头被记脸'
-        },
-        en: {
-          title: 'The Third Call',
-          surface: 'Mountain villagers warn never to turn around on the third call of your name at night; a skeptical young man turns and never comes down. Why?',
-          bottom: 'By the third call it stands directly behind you; turning lets it memorize your face and follow you home.',
-          clue: 'Turning lets it see your face'
-        }
-      },
-      {
-        id: 'bo_5_2_1', broth: 'black', genre: 'orthodox', difficulty: 'hard',
-        tc: {
-          title: '《二樓的腳步聲》',
-          surface: '男人獨居在大樓最高一層的頂樓,每晚都聽見頭頂有腳步聲在走動,可他住的已經是最上面一層。為什麼?',
-          bottom: '那棟樓三十年前原有四層,頂樓加蓋被拆除後,四樓的住戶仍照著生前的作息走動;他們踩的是原本四樓的地板高度,所以聽起來像在頂樓住戶的頭頂。屋子沒拆乾淨,他們就沒離開,直到有人把四樓重新蓋回去。',
-          clue: '舊樓層高度與未拆乾淨的空間'
-        },
-        sc: {
-          title: '《二楼的脚步声》',
-          surface: '男人独居在大楼最高一层的顶楼,每晚都听见头顶有脚步声在走动,可他住的已经是最上面一层。为什么?',
-          bottom: '那栋楼三十年前原有四层,顶楼加盖被拆除后,四楼的住户仍照着生前的作息走动;他们踩的是原本四楼的地板高度,所以听起来像在顶楼住户的头顶。屋子没拆干净,他们就没离开,直到有人把四楼重新盖回去。',
-          clue: '旧楼层高度与未拆干净的空间'
-        },
-        en: {
-          title: 'Steps Above the Top Floor',
-          surface: 'A man living on the top floor hears footsteps overhead every night despite no floor being above him. Why?',
-          bottom: 'Former residents still walk the old floor height from before renovations.',
-          clue: 'Lingering old floor level'
-        }
-      },
-      {
-        id: 'bo_5_2_2', broth: 'black', genre: 'orthodox', difficulty: 'hard',
-        tc: {
-          title: '《合照多一人》',
-          surface: '家族每年在同一個地方合照,今年洗出來,每張照片最旁邊都多站一個穿舊制服的小女孩,家人卻都說不認識她。為什麼?',
-          bottom: '那是照相館前屋主的女兒,多年前在那間屋子裡過世;她只留在底片的年代,數位相機拍不到。只有老相館的沖印機仍照舊暗房的方式顯影,把她一起留在照片裡。家人問過老鄰居,都說那間屋子以前確實住過一個小女孩。',
-          clue: '老照相館暗房顯影與前屋主女兒'
-        },
-        sc: {
-          title: '《合照多一人》',
-          surface: '家族每年在同一个地方合照,今年洗出来,每张照片最旁边都多站一个穿旧制服的小女孩,家人却都说不认识她。为什么?',
-          bottom: '那是照相馆前屋主的女儿,多年前在那间屋子里过世;她只留在底片的年代,数码相机拍不到。只有老相馆的冲印机仍照旧暗房的方式显影,把她一起留在照片里。家人问过老邻居,都说那间屋子以前确实住过一个小女孩。',
-          clue: '老照相馆暗房显影与前屋主女儿'
-        },
-        en: {
-          title: 'Extra Girl in Family Photos',
-          surface: 'A family’s annual photos suddenly include an unfamiliar girl in an old uniform at the edge. Why?',
-          bottom: 'The old photo lab’s darkroom process captured the former shop owner’s late daughter.',
-          clue: 'Darkroom captures former owner’s daughter'
-        }
-      },
-      {
-        id: 'bo_5_3_1', broth: 'black', genre: 'orthodox', difficulty: 'bigHard',
-        tc: {
-          title: '《十三階的樓梯》',
-          surface: '老公寓的樓梯白天數是十二階,深夜返家的住戶卻總要走十三階才到得了家門口。有人白天量過好幾次,數字都一樣。為什麼夜裡會多出一階?',
-          bottom: '這棟公寓以前有位老太太在夜裡失足跌死在樓梯間,她的執念留在原地,化成第十三階。白天陽氣盛,那一階隱沒在階梯接縫裡;入夜後她才顯形,替晚歸的人墊一階,免得有人跟她一樣踩空。住戶只覺得多走一步,卻不知道腳下踩的是她。',
-          clue: '老太太執念化作第十三階防踩空'
-        },
-        sc: {
-          title: '《十三阶的楼梯》',
-          surface: '老公寓的楼梯白天数是十二阶,深夜返家的住户却总要走十三阶才到得了家门口。有人白天量过好几次,数字都一样。为什么夜里会多出一阶?',
-          bottom: '这栋公寓以前有位老太太在夜里失足跌死在楼梯间,她的执念留在原地,化成第十三阶。白天阳气盛,那一阶隐没在阶梯接缝里;入夜后她才显形,替晚归的人垫一阶,免得有人跟她一样踩空。住户只觉得多走一步,却不知道脚下踩的是她。',
-          clue: '老太太执念化作第十三阶防踩空'
-        },
-        en: {
-          title: 'The Thirteenth Step at Night',
-          surface: 'An apartment staircase has twelve steps by day, yet residents count thirteen late at night. Why?',
-          bottom: 'An elderly woman who fell there at night appears after dark as a thirteenth step to keep latecomers from slipping.',
-          clue: 'Thirteenth step prevents slipping'
-        }
-      },
-      {
-        id: 'bo_5_3_2', broth: 'black', genre: 'orthodox', difficulty: 'bigHard',
-        tc: {
-          title: '《不會熄的燈》',
-          surface: '海邊燈塔的燈每晚準時亮起,可是看守燈塔的老船長三年前就已葬身海底,燈塔也早斷了電。漁民卻說,只要那盞燈亮著,那晚出海就不會出事。為什麼?',
-          bottom: '老船長生前承諾要替漁民照路,死後魂魄仍守著燈塔。他趁夜附在舊燈具上,用自己的記憶點燃那道光;燈不需要電,需要的是他記得每一條暗礁的位置。漁民若在燈滅的夜晚出海,就會失去他指引的方位。燈亮代表他還在,燈滅代表那晚他被別的事牽住了。',
-          clue: '老船長守諾照亮暗礁'
-        },
-        sc: {
-          title: '《不会熄的灯》',
-          surface: '海边灯塔的灯每晚准时亮起,可是看守灯塔的老船长三年前就已葬身海底,灯塔也早断了电。渔民却说,只要那盏灯亮着,那晚出海就不会出事。为什么?',
-          bottom: '老船长生前承诺要替渔民照路,死后魂魄仍守着灯塔。他趁夜附在旧灯具上,用自己的记忆点燃那道光;灯不需要电,需要的是他记得每一条暗礁的位置。渔民若在灯灭的夜晚出海,就会失去他指引的方位。灯亮代表他还在,灯灭代表那晚他被别的事牵住了。',
-          clue: '老船长守诺照亮暗礁'
-        },
-        en: {
-          title: 'The Unfading Lighthouse Light',
-          surface: 'A powerless lighthouse still shines every night three years after its keeper died at sea, keeping fishermen safe. Why?',
-          bottom: 'The keeper’s spirit guides them past reefs; only when the light is out is the sea unsafe.',
-          clue: 'Spirit guides past reefs'
-        }
-      },
-
-      // ---------------- 黑湯 + 變格（第六冊） ----------------
-      {
-        id: 'bu_1', broth: 'black', genre: 'unorthodox', difficulty: 'classic',
+        id: 'bu_seed_1', broth: 'black', genre: 'unorthodox', difficulty: 'classic',
         tc: {
           title: '《死死頂住的房門》',
           surface: '男子買了一隻能實現任何願望的「許願猴爪」，他許願讓死去的妻子復活；當門外傳來敲門聲時，他卻用盡全力把門死死頂住。為什麼？',
@@ -1666,239 +1010,261 @@
           bottom: 'She returned in her fatal crash state without her mind, pounding to drag him down with her.',
           clue: 'Returned in crash state'
         }
-      },
-      {
-        id: 'bu_2', broth: 'black', genre: 'unorthodox', difficulty: 'hard',
-        tc: {
-          title: '《鏡中腐爛的原臉》',
-          surface: '整容醫生用禁忌巫術替富豪換上年輕面孔，但所有客戶在一年後都會在鏡子前活活抓爛自己的臉。為什麼？',
-          bottom: '巫術的代價是「原臉主人的怨念會每晚在鏡中取代倒影」，客戶每天照鏡子看到的都是被奪臉者的腐爛面容。',
-          clue: '鏡中倒影變成原臉怨靈'
-        },
-        sc: {
-          title: '《镜中腐烂的原脸》',
-          surface: '整容医生用禁忌巫术替富豪换上年轻面孔，但所有客户在一年后都会在镜子前活活抓烂自己的脸。为什么？',
-          bottom: '巫术的代价是“原脸主人的怨念会每晚在镜中取代倒影”，客户每天照镜子看到的都是被夺脸者的腐烂面容。',
-          clue: '镜中倒影变成原脸怨灵'
-        },
-        en: {
-          title: 'Stolen Faces in the Glass',
-          surface: 'A surgeon grafts youthful faces with dark magic, yet every client claws their face off a year later. Why?',
-          bottom: 'In mirrors, clients saw the vengeful, decaying reflection of the face’s original owner.',
-          clue: 'Reflections show original owners'
-        }
-      },
-      {
-        id: 'bu_3', broth: 'black', genre: 'unorthodox', difficulty: 'bigHard',
-        tc: {
-          title: '《準時靠站的靈車》',
-          surface: '阿強每晚搭同一班深夜尾班巴士回家，車上永遠只有司機和三位低頭看報紙的乘客，直到某天看到站牌告示當場嚇暈。告示寫了什麼？',
-          bottom: '告示寫著該路線五年前因事故全車罹難已永久停駛；阿強搭的一直是幽靈車，而昨晚司機回頭對他說：「明天就輪到你坐前面了。」',
-          clue: '五年前已停駛的幽靈路線'
-        },
-        sc: {
-          title: '《准时靠站的灵车》',
-          surface: '阿强每晚搭同一班深夜尾班巴士回家，车上永远只有司机和三位低头看报纸的乘客，直到某天看到站牌告示当场吓晕。告示写了什么？',
-          bottom: '告示写着该路线五年前因事故全车罹难已永久停驶；阿强搭的一直是幽灵车，而昨晚司机回头对他说明天轮到他坐前面了。',
-          clue: '五年前已停驶的幽灵路线'
-        },
-        en: {
-          title: 'The Shut-Down Route',
-          surface: 'A commuter rides the same midnight bus with three silent passengers until a stop notice makes him faint. What did it say?',
-          bottom: 'The route shut down five years ago after a fatal crash—and the driver smiled that his seat was next.',
-          clue: 'Route shut down five years ago'
-        }
-      },
-      {
-        id: 'bu_4', broth: 'black', genre: 'unorthodox', difficulty: 'extreme',
-        tc: {
-          title: '《替身蠟像的微笑》',
-          surface: '館長替每位失蹤貴賓做了一尊一模一樣的蠟像，但每當有訪客靠近，蠟像的嘴角就會比昨天更往上揚。為什麼？',
-          bottom: '那些展品並非蠟製，而是被詛咒凝固在原地、無法動彈的受害者本人，正等待有人替換他們的位置。',
-          clue: '展品是被困住的受害者'
-        },
-        sc: {
-          title: '《替身蜡像的微笑》',
-          surface: '馆长替每位失踪贵宾做了一尊一模一样的蜡像，但每当有访客靠近，蜡像的嘴角就会比昨天更往上扬。为什么？',
-          bottom: '那些展品并非蜡制，而是被诅咒凝固在原地、无法动弹的受害者本人，正等待有人替换他们的位置。',
-          clue: '展品是被困住的受害者'
-        },
-        en: {
-          title: 'The Wax Gallery Smile',
-          surface: 'A curator crafts lifelike figures of missing guests, whose smiles widen slightly each day visitors draw near. Why?',
-          bottom: 'They aren’t wax—they are cursed, immobile victims waiting for someone to take their place.',
-          clue: 'Figures are trapped victims'
-        }
-      },
-      {
-        id: 'bu_6_1_1', broth: 'black', genre: 'unorthodox', difficulty: 'classic',
-        tc: {
-          title: '《多一雙鞋》',
-          surface: '獨居男子每天早上出門,都會在鞋櫃裡發現一雙陌生的濕布鞋,鞋底沾著河泥。他問遍整棟樓,沒有人承認。這是誰的鞋?',
-          bottom: '那是這棟樓十年前在河裡溺斃的前屋主。他每晚回來,只想把濕透的鞋晾乾再走。男子後來在鞋櫃放了乾毛巾和一雙乾淨襪子,隔天濕鞋就沒再出現,他要的不過是有人替他擦乾。他後來搬走時,把鞋櫃留給了下一任房客。',
-          clue: '溺斃前屋主與乾毛巾襪子'
-        },
-        sc: {
-          title: '《多一双鞋》',
-          surface: '独居男子每天早上出门,都会在鞋柜里发现一双陌生的湿布鞋,鞋底沾着河泥。他问遍整栋楼,没有人承认。这是谁的鞋?',
-          bottom: '那是这栋楼十年前在河里溺毙的前屋主。他每晚回来,只想把湿透的鞋晾干再走。男子后来在鞋柜放了干毛巾和一双干净袜子,隔天湿鞋就没再出现,他要的不过是有人替他擦干。他后来搬走时,把鞋柜留给了下一任房客。',
-          clue: '溺毙前屋主与干毛巾袜子'
-        },
-        en: {
-          title: 'One Extra Pair of Shoes',
-          surface: 'A man finds a muddy, wet pair of cloth shoes in his cabinet every morning, yet nobody in the building claims them. Whose are they?',
-          bottom: 'A former resident who drowned ten years ago came to dry them; leaving a towel and socks stopped it.',
-          clue: 'Drowned former resident’s shoes'
-        }
-      },
-      {
-        id: 'bu_6_1_2', broth: 'black', genre: 'unorthodox', difficulty: 'classic',
-        tc: {
-          title: '《頂樓的彈珠聲》',
-          surface: '公寓頂樓是加蓋的鐵皮空房,鑰匙只有管理員有。但每到深夜,頂樓下的住戶都聽見頭頂傳來彈珠掉落地板的聲音。是誰在玩彈珠?',
-          bottom: '沒有人。鐵皮屋頂日夜溫差大,白天膨脹、夜裡收縮,金屬與螺絲互相滑動摩擦,就會發出類似彈珠落地的短促聲。管理員打開空房看過,地上連一顆彈珠都沒有。住戶說,習慣了之後反而睡得比較安穩。',
-          clue: '鐵皮屋頂熱脹冷縮摩擦'
-        },
-        sc: {
-          title: '《顶楼的弹珠声》',
-          surface: '公寓顶楼是加盖的铁皮空房,钥匙只有管理员有。但每到深夜,顶楼下的住户都听见头顶传来弹珠掉落地板的声音。是谁在玩弹珠?',
-          bottom: '没有人。铁皮屋顶日夜温差大,白天膨胀、夜里收缩,金属与螺丝互相滑动摩擦,就会发出类似弹珠落地的短促声。管理员打开空房看过,地上连一颗弹珠都没有。住户说,习惯了之后反而睡得比较安稳。',
-          clue: '铁皮屋顶热胀冷缩摩擦'
-        },
-        en: {
-          title: 'Marbles on the Tin Roof',
-          surface: 'Residents below a locked empty tin roof hear marbles dropping every night, though none are inside. What causes it?',
-          bottom: 'Temperature shifts cause metal and screws to expand and contract, mimicking dropping marbles.',
-          clue: 'Thermal expansion of tin roof'
-        }
-      },
-      {
-        id: 'bu_6_2_1', broth: 'black', genre: 'unorthodox', difficulty: 'hard',
-        tc: {
-          title: '《冷凍庫的敲門》',
-          surface: '超市打烊後,冷凍庫裡傳出規律的敲門聲,一下一下,像有人被關在裡面。值班店長打開庫門,裡面只有一箱箱冷凍食品,沒有人。聲音卻沒有停。怎麼回事?',
-          bottom: '敲的是庫門的膠條。冷凍庫內外溫差大,關門後內壓降低,門板被吸住又彈開,膠條拍打門框發出悶響,頻率跟壓縮機運轉一致。店長先前確實被關過一次,之後都在門縫夾一塊布;那天布掉了,門才會這樣跳。',
-          clue: '溫差壓差使門膠條拍打門框'
-        },
-        sc: {
-          title: '《冷冻库的敲门》',
-          surface: '超市打烊后,冷冻库里传出规律的敲门声,一下一下,像有人被关在里面。值班店长打开库门,里面只有一箱箱冷冻食品,没有人。声音却没有停。怎么回事?',
-          bottom: '敲的是库门的胶条。冷冻库内外温差大,关门后内压降低,门板被吸住又弹开,胶条拍打门框发出闷响,频率跟压缩机运转一致。店长先前确实被关过一次,之后都在门缝夹一块布;那天布掉了,门才会这样跳。',
-          clue: '温差压差使门胶条拍打门框'
-        },
-        en: {
-          title: 'Knocking in the Walk-In Freezer',
-          surface: 'Rhythmic knocking sounds inside a supermarket freezer after closing, yet nobody is inside. What is making the sound?',
-          bottom: 'Pressure and temperature shifts make the door seal slap against the frame when the cloth wedge falls out.',
-          clue: 'Door seal slapping from pressure'
-        }
-      },
-      {
-        id: 'bu_6_2_2', broth: 'black', genre: 'unorthodox', difficulty: 'hard',
-        tc: {
-          title: '《蚵棚的白影》',
-          surface: '深夜的潮間帶,一整排蚵棚之間有個白色人影慢慢移動,彎腰、起身、再彎腰。漁村的人說那是溺死的採蚵女。走近看,人影卻沒有臉。那是誰?',
-          bottom: '是採蚵的工人。他穿著連帽的白色防水雨衣,帽子拉起來擋風,低頭綁蚵繩時整張臉埋在帽沿陰影裡。夜間退潮才能作業,他一個人管三排蚵棚,彎腰起身的動作看起來就像在招魂。他是沒有證件的移工,白天不敢出來,村裡的人知道,卻不願多說。',
-          clue: '穿白雨衣低頭綁蚵繩的工人'
-        },
-        sc: {
-          title: '《蚵棚的白影》',
-          surface: '深夜的潮间带,一整排蚵棚之间有个白色人影慢慢移动,弯腰、起身、再弯腰。渔村的人说那是溺死的采蚵女。走近看,人影却没有脸。那是谁?',
-          bottom: '是采蚵的工人。他穿着连帽的白色防水雨衣,帽子拉起来挡风,低头绑蚵绳时整张脸埋在帽沿阴影里。夜间退潮才能作业,他一个人管三排蚵棚,弯腰起身的动作看起来就像在招魂。他是没有证件的移工,白天不敢出来,村里的人知道,却不愿多说。',
-          clue: '穿白雨衣低头绑蚵绳的工人'
-        },
-        en: {
-          title: 'White Figure Among Oyster Racks',
-          surface: 'At low tide at night, a faceless white figure bends and rises among oyster racks. Who is it?',
-          bottom: 'A worker in a white hooded raincoat tying ropes with his face hidden under the hood.',
-          clue: 'Worker in hooded white raincoat'
-        }
-      },
-      {
-        id: 'bu_6_3_1', broth: 'black', genre: 'unorthodox', difficulty: 'bigHard',
-        tc: {
-          title: '《第十三階》',
-          surface: '老旅館的樓梯白天數是十二階,過了午夜卻會多出一階。走上去的房客都說腳底踩到一層更軟的木板;隔天,他們的房間空了,行李還在。多出來的那一階究竟是什麼?',
-          bottom: '那階是早年抬棺人歇腳的「陰階」。旅館前身是葬儀社,遺體要從後樓梯抬上二樓停靈,工人特意釘了一階矮板。相傳午夜陰氣重時,那階會重新顯形,踩上去等於接受抬棺隊的邀約,被引進封死的夾層裡繞圈子,直到天亮。運氣好的,隔天在儲藏室醒來;運氣不好的,行李就成了他留下來的最後一件東西。屋主在樓梯口擺鹽與草鞋,擋的就是這件事。',
-          clue: '前葬儀社「陰階」與封死夾層'
-        },
-        sc: {
-          title: '《第十三阶》',
-          surface: '老旅馆的楼梯白天数是十二阶,过了午夜却会多出一阶。走上去的房客都说脚底踩到一层更软的木板;隔天,他们的房间空了,行李还在。多出来的那一阶究竟是什么?',
-          bottom: '那阶是早年抬棺人歇脚的“阴阶”。旅馆前身是葬仪社,遗体要从后楼梯抬上二楼停灵,工人特意钉了一阶矮板。相传午夜阴气重时,那阶会重新显形,踩上去等于接受抬棺队的邀约,被引进封死的夹层里绕圈子,直到天亮。运气好的,隔天在储藏室醒来;运气不好的,行李就成了他留下来的最后一件东西。屋主在楼梯口摆盐与草鞋,挡的就是这件事。',
-          clue: '前葬仪社“阴阶”与封死夹层'
-        },
-        en: {
-          title: 'The Midnight Thirteenth Step',
-          surface: 'An inn’s 12-step stairs gain a soft 13th step after midnight, and guests who step on it vanish leaving luggage behind. What is it?',
-          bottom: 'A former funeral parlor’s step that lures walkers into a sealed wall cavity at midnight.',
-          clue: 'Funeral parlor step into cavity'
-        }
-      },
-      {
-        id: 'bu_6_3_2', broth: 'black', genre: 'unorthodox', difficulty: 'bigHard',
-        tc: {
-          title: '《供品》',
-          surface: '鄉下祖厝的神桌,每天清晨供品都會少一口:水果被咬、米糕缺角,供杯裡的水也少一半。家裡只有一位獨居阿嬤,門窗整夜上鎖。阿嬤卻說:「祂只是回來吃飯,別趕。」祂是誰?',
-          bottom: '是阿嬤早夭的孫子,意外那年才七歲,生前最愛吃那盤紅龜粿。依村裡舊俗,未滿十二歲往生的孩子不能入祖先牌位,只能供在神桌下的小桌上。阿嬤每天睡前多擺一副小碗筷,把供品挪到桌沿。外人若把供品收進櫃子,隔天整桌會被打翻 那是祂在找自己的碗。咬痕是小孩的牙印,杯口有小小的唇印,只有阿嬤看得見祂坐在小凳上。',
-          clue: '早夭七歲孫子回來吃供品'
-        },
-        sc: {
-          title: '《供品》',
-          surface: '乡下祖厝的神桌,每天清晨供品都会少一口:水果被咬、米糕缺角,供杯里的水也少一半。家里只有一位独居阿嬷,门窗整夜上锁。阿嬷却说:“祂只是回来吃饭,别赶。”祂是谁?',
-          bottom: '是阿嬷早夭的孙子,意外那年才七岁,生前最爱吃那盘红龟粿。依村里旧俗,未满十二岁往生的孩子不能入祖先牌位,只能供在神桌下的小桌上。阿嬷每天睡前多摆一副小碗筷,把供品挪到桌沿。外人若把供品收进柜子,隔天整桌会被打翻 那是祂在找自己的碗。咬痕是小孩的牙印,杯口有小小的唇印,只有阿嬷看得见祂坐在小凳上。',
-          clue: '早夭七岁孙子回来吃供品'
-        },
-        en: {
-          title: 'Bites Out of Offerings',
-          surface: 'Offerings on an altar show small bites each morning in a locked house with only a grandmother living there. Who takes them?',
-          bottom: 'Her grandson who died young at seven returns to eat his favorite treats.',
-          clue: 'Late seven-year-old grandson'
-        }
-      },
-      {
-        id: 'bu_6_4_1', broth: 'black', genre: 'unorthodox', difficulty: 'extreme',
-        tc: {
-          title: '《舍監的臉色》',
-          surface: '老宿舍的樓梯一共十二階,學生們每晚數著上樓。某夜起,大家總會在第十三階踩空,卻沒人跌倒;天亮後樓梯又變回十二階。舍監聽完臉色發白,當晚就封了三樓。',
-          bottom: '三樓最後一間房多年前住過一名夜歸的學生,他在停電時摸黑上樓,數到第十三階才發現那裡本該是牆。隔年他意外過世。此後每逢他忌日那幾夜,樓梯會多出一階,踩空的人等於踩過他當年撞上的那道牆。舍監是唯一知道舊格局的人。',
-          clue: '舊格局牆壁與忌日多出的第十三階'
-        },
-        sc: {
-          title: '《舍监的脸色》',
-          surface: '老宿舍的楼梯一共十二阶,学生们每晚数着上楼。某夜起,大家总会在第十三阶踩空,却没人跌倒;天亮后楼梯又变回十二阶。舍监听完脸色发白,当晚就封了三楼。',
-          bottom: '三楼最后一间房多年前住过一名夜归的学生,他在停电时摸黑上楼,数到第十三阶才发现那里本该是墙。隔年他意外过世。此后每逢他忌日那几夜,楼梯会多出一阶,踩空的人等于踩过他当年撞上的那道墙。舍监是唯一知道旧格局的人。',
-          clue: '旧格局墙壁与忌日多出的第十三阶'
-        },
-        en: {
-          title: 'The Dorm Warden’s Pale Face',
-          surface: 'Students stepping on an extra 13th step at night step on nothing without falling, prompting the warden to seal the third floor. Why?',
-          bottom: 'A late student once miscounted into a wall there and later died; the extra step echoes that wall on his anniversary.',
-          clue: 'Wall miscounted by late student'
-        }
-      },
-      {
-        id: 'bu_6_4_2', broth: 'black', genre: 'unorthodox', difficulty: 'extreme',
-        tc: {
-          title: '《零點的燈火》',
-          surface: '巷底有塊空地,白天什麼都沒有,凌晨零點卻會冒出燈火,飄出麵香。客人吃完付錢,隔天錢包裡的鈔票全變成紙錢;有人改帶零錢,回來卻發現零錢成了貝殼。',
-          bottom: '麵攤老闆是多年前在巷口車禍過世的小販,攤子只在陰陽交界時開張。他收的不是人間的錢,而是客人身上「帶著體溫的東西」;鈔票變成紙錢、零錢變成貝殼,是他在提醒客人這頓飯不屬於陽間。帶零錢的人同樣躲不掉,因為他要的是「願意付」的心意。',
-          clue: '陰陽交界麵攤與鈔票變紙錢'
-        },
-        sc: {
-          title: '《零点的灯火》',
-          surface: '巷底有块空地,白天什么都没有,凌晨零点却会冒出灯火,飘出面香。客人吃完付钱,隔天钱包里的钞票全变成纸钱;有人改带零钱,回来却发现零钱成了贝壳。',
-          bottom: '面摊老板是多年前在巷口车祸过世的小贩,摊子只在阴阳交界时开张。他收的不是人间的钱,而是客人身上“带着体温的东西”;钞票变成纸钱、零钱变成贝壳,是他在提醒客人这顿饭不属于阳间。带零钱的人同样躲不掉,因为他要的是“愿意付”的心意。',
-          clue: '阴阳交界面摊与钞票变纸钱'
-        },
-        en: {
-          title: 'Midnight Noodle Stall',
-          surface: 'A midnight noodle stall appears in an empty lot; bills paid there turn into hell money by morning, and coins turn into shells. Why?',
-          bottom: 'A vendor who died in a crash runs it at the spirit boundary, turning payment to remind diners the meal isn’t of this world.',
-          clue: 'Spirit-world stall turns payment'
-        }
       }
     ];
+
+    const COMBO_BANK_CONFIG = {
+      'clear_orthodox': {
+        prefix: 'co',
+        scenes: [
+          ['深夜車站', '深夜车站', 'Midnight Station'],
+          ['老書店', '老书店', 'Old Bookshop'],
+          ['雨夜渡輪', '雨夜渡轮', 'Rainy Ferry'],
+          ['舊電影院', '旧电影院', 'Vintage Cinema'],
+          ['頂樓天台', '顶楼天台', 'Rooftop'],
+          ['地下鐵月台', '地下铁月台', 'Subway Platform'],
+          ['海邊燈塔', '海边灯塔', 'Coastal Lighthouse'],
+          ['烘焙坊', '烘焙坊', 'Bakery'],
+          ['鐘錶鋪', '钟表铺', 'Watch Shop'],
+          ['花店', '花店', 'Flower Stall']
+        ],
+        cases: [
+          ['把沒寄出的信放進舊書還書箱', '把没寄出的信放进旧书还书箱', 'dropping an unsent letter into a book return slot',
+           '信裡夾著當年借書證與道歉卡，他想讓這份心意隨著還書流程回到老朋友手中。', '信里夹着当年借书证与道歉卡，他想让这份心意随着还书流程回到老朋友手中。', 'The letter held an old library card and apology note meant to reach a childhood friend.',
+           '用還書流程傳遞道歉信', '用还书流程传递道歉信', 'Delivering an apology via book return'],
+          ['在雨夜對著空公車站牌敬禮', '在雨夜对着空公交站牌敬礼', 'saluting an empty bus stop sign in the rain',
+           '那是父親退休前最後值勤的站牌，他藉著敬禮向父親的工作生涯致敬。', '那是父亲退休前最后值勤的站牌，他借着敬礼向父亲的工作生涯致敬。', 'It was his father’s final bus stop before retirement, saluted in quiet tribute.',
+           '向父親退休站牌致敬', '向父亲退休站牌致敬', 'Saluting father’s final stop'],
+          ['買了兩份早餐卻只吃一半', '买了两份早餐却只吃一半', 'buying two breakfasts and eating half of each',
+           '他把另一半留給在附近值勤的清潔人員與街貓，自己只吃剛好的分量。', '他把另一半留给在附近值勤的清洁人员与街猫，自己只吃刚好的分量。', 'He shared the rest with a night cleaner and neighborhood stray while pacing his meal.',
+           '分食給值勤人員與街貓', '分食给值勤人员与街猫', 'Sharing with night workers and strays'],
+          ['把鬧鐘調快四十七分鐘', '把闹钟调快四十七分钟', 'setting an alarm forty-seven minutes fast',
+           '為了配合偏僻渡輪的開船時間與自己慢條斯理的起床習慣，刻意算出的提前量。', '为了配合偏僻渡轮的开船时间与自己慢条斯理的起床习惯，刻意算出的提前量。', 'Calculated specifically to catch an early ferry given his unhurried morning pace.',
+           '配合渡輪時間與起床節奏', '配合渡轮时间与起床节奏', 'Matching an early ferry schedule'],
+          ['在蛋糕店一口氣挑了六顆蠟燭', '在蛋糕店一口气挑了六颗蜡烛', 'picking six candles at a bakery',
+           '這不是六歲生日，而是他與伴侶在一起六週年的紀念，用六根蠟燭代表六年時光。', '这不是六岁生日，而是他与伴侣在一起六周年的纪念，用六根蜡烛代表六年时光。', 'Six candles marked six anniversaries together rather than a sixth birthday.',
+           '六週年紀念蠟燭', '六周年纪念蜡烛', 'Six-year anniversary candles']
+        ]
+      },
+      'clear_unorthodox': {
+        prefix: 'cu',
+        scenes: [
+          ['星光露營地', '星光露营地', 'Starlight Campsite'],
+          ['雲端信箱', '云端信箱', 'Cloud Mailbox'],
+          ['精靈樹洞', '精灵树洞', 'Spirit Hollow'],
+          ['微光花坊', '微光花坊', 'Glow Flower Shop'],
+          ['夢境車站', '梦境车站', 'Dream Station'],
+          ['彩虹橋畔', '彩虹桥畔', 'Rainbow Bridge'],
+          ['風語山丘', '风语山丘', 'Whispering Hill'],
+          ['奇幻畫室', '奇幻画室', 'Enchanted Studio'],
+          ['月光碼頭', '月光码头', 'Moonlit Pier'],
+          ['甜夢書屋', '甜梦书屋', 'Sweet Dream Books']
+        ],
+        cases: [
+          ['紙飛機飛進窗戶後變成折紙鶴', '纸飞机飞进窗户后变成折纸鹤', 'a paper plane flies in and turns into a crane',
+           '風精靈把寫滿願望的紙飛機折成了祝福的紙鶴，替他把心意送向遠方。', '风精灵把写满愿望的纸飞机折成了祝福的纸鹤，替他把心意送向远方。', 'A wind spirit folded his wish-filled plane into a crane to carry hope afar.',
+           '風精靈折出祝福紙鶴', '风精灵折出祝福纸鹤', 'Wind spirit folds a wish crane'],
+          ['舊收音機突然播報明天的天氣', '旧收音机突然播报明天的天气', 'an old radio forecasts tomorrow’s weather',
+           '這是氣象小精靈的廣播頻道，專門提前提醒迷路旅人該帶傘還是帶外套。', '这是气象小精灵的广播频道，专门提前提醒迷路旅人该带伞还是带外套。', 'A weather sprite’s broadcast helps travelers pack umbrellas or coats ahead of time.',
+           '氣象小精靈提前播報', '气象小精灵提前播报', 'Weather sprite forecast'],
+          ['杯子裡的水在安靜時會泛出星光', '杯子里的水在安静时会泛出星光', 'water in a cup shimmers with starlight in silence',
+           '夜空精靈把星塵落進水杯裡，只要喝下一口就能做一場甜美的星辰夢。', '夜空精灵把星尘落进水杯里，只要喝下一口就能做一场甜美的星辰梦。', 'Night spirits drop stardust into still water, granting peaceful dreams with a sip.',
+           '星塵水杯帶來甜美夢境', '星尘水杯带来甜美梦境', 'Stardust water brings sweet dreams'],
+          ['迷路時路邊的石頭會指著正確方向', '迷路时路边的石头会指着正确方向', 'roadside stones point toward the right path when lost',
+           '山林地靈看他走錯了岔路，特意讓石子滾動排列出回家的路線。', '山林地灵看他走错了岔路，特意让石子滚动排列出回家的路线。', 'Forest spirits nudged pebbles into an arrow to guide him back on track.',
+           '山林地靈排列指路石', '山林地灵排列指路石', 'Forest spirits arrange guide stones'],
+          ['老懷錶的秒針只會往快樂的事走', '老怀表的秒针只会往快乐的事走', 'an old watch’s second hand moves only toward happy moments',
+           '時光精靈把這塊錶改造成「快樂計時器」，每當好事發生指針就會加速轉動。', '时光精灵把这块表改造成“快乐计时器”，每当好事发生指针就会加速转动。', 'A time sprite turned it into a joy meter that ticks faster when good news nears.',
+           '時光精靈的快樂計時器', '时光精灵的快乐计时器', 'Time sprite’s joy meter']
+        ]
+      },
+      'red_orthodox': {
+        prefix: 'ro',
+        scenes: [
+          ['密室書房', '密室书房', 'Locked Study'],
+          ['私人碼頭', '私人码头', 'Private Pier'],
+          ['夜班警局', '夜班警局', 'Night Precinct'],
+          ['深夜電台', '深夜电台', 'Late Radio Booth'],
+          ['古董拍賣會', '古董拍卖会', 'Auction Vault'],
+          ['深海科考船', '深海科考船', 'Survey Vessel'],
+          ['豪宅酒窖', '豪宅酒窖', 'Estate Cellar'],
+          ['雪山小屋', '雪山小屋', 'Alpine Cabin'],
+          ['法庭檔案室', '法庭档案室', 'Case Archive'],
+          ['商辦頂樓', '商办顶楼', 'Office Penthouse']
+        ],
+        cases: [
+          ['死者右手沾有藍色油墨卻沒有筆', '死者右手沾有蓝色油墨却没有笔', 'blue ink appears on the victim’s right hand with no pen nearby',
+           '那是偽造簽名與轉帳授權書留下的印記，兇手試圖在案發前逼迫死者簽字。', '那是伪造签名与转账授权书留下的印记，凶手试图在案发前逼迫死者签字。', 'The ink came from a forged transfer document the killer forced the victim to sign.',
+           '偽造簽名與轉帳文件', '伪造签名与转账文件', 'Forced signature on forged transfer'],
+          ['窗戶從內部反鎖卻留有腳印', '窗户从内部反锁却留有脚印', 'the window is latched inside yet muddy footprints sit on the sill',
+           '兇手利用細線與滑輪在窗外拉動插銷反鎖，隨後從隔壁陽台翻入製造假密室。', '凶手利用细线与滑轮在窗外拉动插销反锁，随后从隔壁阳台翻入制造假密室。', 'The killer latched the window remotely with string before climbing in from next door.',
+           '遠端拉動插銷偽造密室', '远端拉动插销伪造密室', 'Remote latch for a staged locked room'],
+          ['死者手機裡有一張模糊的車牌反光', '死者手机里有一张模糊的车牌反光', 'a blurry license plate reflection is found in the victim’s phone',
+           '死者臨終前刻意把手機對準窗外玻璃反射，拍下了兇手座車的關鍵號碼。', '死者临终前刻意把手机对准窗外玻璃反射，拍下了凶手座车的关键号码。', 'Before dying, the victim angled the phone toward glass to catch the getaway plate.',
+           '玻璃反射拍下兇手車牌', '玻璃反射拍下凶手车牌', 'Glass reflection captures getaway plate'],
+          ['保險箱密碼剛好是死者最討厭的數字', '保险箱密码刚好是死者最讨厌的数字', 'the safe code matches the number the victim hated most',
+           '那是當年害死死者搭檔的日期數字，兇手正是利用這段舊怨設下致命陷阱。', '那是当年害死死者搭档的数字，凶手正是利用这段旧怨设下致命陷阱。', 'It matched the date of a partner’s death, a grudge central to the killer’s trap.',
+           '舊怨日期作為致命陷阱', '旧怨日期作为致命陷阱', 'Grudge date behind the trap'],
+          ['現場留下一支融化一半的蠟燭與火柴盒', '现场留下一支融化一半的蜡烛与火柴盒', 'a half-melted candle and matchbox remain at the scene',
+           '兇手用蠟燭燃燒時間作為延遲機關，藉此製造自己仍在遠處的不在場證明。', '凶手用蜡烛燃烧时间作为延迟机关，借此制造自己仍在远处的不在场证明。', 'A burning candle acted as a timer to fabricate an alibi across town.',
+           '蠟燭計時製造不在場證明', '蜡烛计时制造不在场证明', 'Candle timer for a faked alibi']
+        ]
+      },
+      'red_unorthodox': {
+        prefix: 'ru',
+        scenes: [
+          ['古宅迴廊', '古宅回廊', 'Manor Corridor'],
+          ['廢棄廣播室', '废弃广播室', 'Abandoned Studio'],
+          ['霧中鐘樓', '雾中钟楼', 'Misty Belfry'],
+          ['鏡像畫室', '镜像画室', 'Mirror Atelier'],
+          ['午夜月台', '午夜月台', 'Midnight Platform'],
+          ['靈媒書房', '灵媒书房', 'Medium’s Study'],
+          ['斷線總機室', '断线总机室', 'Switchboard Room'],
+          ['舊戲院後台', '旧戏院后台', 'Backstage'],
+          ['雨夜古堡', '雨夜古堡', 'Rainy Keep'],
+          ['深巷古董鋪', '深巷古董铺', 'Curio Shop']
+        ],
+        cases: [
+          ['死者留下的日記本每天都會多出一行字', '死者留下的日记本每天都会多出一行字', 'a new line appears each day in the victim’s diary',
+           '受害者的怨念透過筆跡持續揭露真兇行蹤，直到兇手伏法為止。', '受害者的怨念通过笔迹持续揭露真凶行踪，直到凶手伏法为止。', 'The victim’s lingering spirit writes clues about the killer’s moves until justice is served.',
+           '怨念筆跡揭露真兇行蹤', '怨念笔迹揭露真凶行踪', 'Spirit handwriting reveals the killer'],
+          ['兇手在鏡子裡看見自己身後站著死者', '凶手在镜子里看见自己身后站着死者', 'the killer sees the victim standing behind him in a mirror',
+           '死者的靈魂死死纏住行兇者，每當照鏡子就會顯現，讓兇手在恐懼中露出破綻。', '死者的灵魂死死缠住行凶者，每当照镜子就会显现，让凶手在恐惧中露出破绽。', 'The victim’s spirit haunts the killer in mirrors, driving mistakes out of sheer terror.',
+           '死者靈魂在鏡中現身', '死者灵魂在镜中现身', 'Victim’s spirit appears in mirrors'],
+          ['古宅的門鎖在深夜會自己轉動三次', '古宅的门锁在深夜会自己转动三次', 'a manor lock turns three times on its own at midnight',
+           '這是當年命案發生時的警示訊號，提醒調查者某扇暗門後藏著關鍵證據。', '这是当年命案发生时的警示讯号，提醒调查者某扇暗门后藏着关键证据。', 'An echo of the fatal night points investigators toward a hidden door holding proof.',
+           '門鎖轉動指向暗門證據', '门锁转动指向暗门证据', 'Turning lock points to hidden proof'],
+          ['死者手中的懷錶在案發瞬間停止走動', '死者手中的怀表在案发瞬间停止走动', 'a pocket watch stops at the exact second of the crime',
+           '懷錶受到超自然能量衝擊而定格，指針精準停在兇手下手的關鍵時刻。', '怀表受到超自然能量冲击而定格，指针精准停在凶手下手的关键时刻。', 'Paranormal shock froze the watch at the exact moment the attack occurred.',
+           '懷錶定格在行兇時刻', '怀表定格在行凶时刻', 'Watch frozen at time of attack'],
+          ['每當有人說出謊言，房間裡的蠟燭就會熄滅', '每当有人说出谎言，房间里的蜡烛就会熄灭', 'a candle goes out whenever a lie is spoken in the room',
+           '這根靈媒蠟燭對謊言極度敏感，嫌疑人一撒謊火苗便立刻熄滅。', '这根灵媒蜡烛对谎言极度敏感，嫌疑人一撒谎火苗便立刻熄灭。', 'The spirit candle snuffs out whenever a suspect lies during questioning.',
+           '靈媒蠟燭識破謊言', '灵媒蜡烛识破谎言', 'Candle snuffs out on a lie']
+        ]
+      },
+      'black_orthodox': {
+        prefix: 'bo',
+        scenes: [
+          ['隔離病房', '隔离病房', 'Isolation Ward'],
+          ['地下冷凍庫', '地下冷冻库', 'Subterranean Freezer'],
+          ['私人檔案櫃', '私人档案柜', 'Private Cabinet'],
+          ['深夜實驗室', '深夜实验室', 'Night Lab'],
+          ['老宅酒窖', '老宅酒窖', 'Cellar Vault'],
+          ['閉路監控室', '闭路监控室', 'CCTV Room'],
+          ['遠洋貨輪', '远洋货轮', 'Cargo Vessel'],
+          ['豪宅書房', '豪宅书房', 'Estate Study'],
+          ['靜默診所', '静默诊所', 'Quiet Clinic'],
+          ['舊倉庫夾層', '旧仓库夹层', 'Warehouse Loft']
+        ],
+        cases: [
+          ['病患家屬堅持不讓醫生查看病歷本', '病患家属坚持不让医生查看病历本', 'relatives refuse to let doctors check the medical chart',
+           '家屬早已私下給病患餵食不明藥物想加速繼承遺產，害怕毒物與用藥紀錄曝光。', '家属早已私下给病患喂食不明药物想加速继承遗产，害怕毒物与用药纪录曝光。', 'Relatives secretly administered substances to hasten an inheritance and feared exposure.',
+           '私下餵藥加速繼承遺產', '私下喂药加速继承遗产', 'Secret dosing to hasten inheritance'],
+          ['地下室的冰櫃裡藏著多張偽造身分證', '地下室的冰柜里藏着多张伪造身份证', 'fake IDs are hidden inside a basement freezer',
+           '嫌疑人每犯下一樁罪行就會替換一次身分，把舊證件與罪證一同封存。', '嫌疑人每犯下一桩罪行就会替换一次身分，把旧证件与罪证一同封存。', 'The suspect assumed a new identity after each offense, sealing old papers away.',
+           '犯案後更換身分並封存證件', '犯案后更换身分并封存证件', 'Switching identities after offenses'],
+          ['死者生前每天都在筆記本畫下同一個數字', '死者生前每天都在笔记本画下同一个数字', 'the victim drew the same number daily before dying',
+           '那是勒索者要求的贖金倒數天數，死者每天都在恐懼中計算自己剩餘的時間。', '那是勒索者要求的赎金倒数天数，死者每天都在恐惧中计算自己剩余的时间。', 'It counted down the extortion deadline as the victim lived under constant threat.',
+           '勒索期限的恐懼倒數', '勒索期限的恐惧倒数', 'Countdown to an extortion deadline'],
+          ['監視器畫面被刻意剪掉了關鍵十分鐘', '监控器画面被刻意剪掉了关键十分钟', 'ten crucial minutes were cut from security footage',
+           '共犯在後台操控權限刪除了這段畫面，掩蓋兇手進出與搬運物品的痕跡。', '同伙在后台操控权限删除了这段画面，掩盖凶手进出与搬运物品的痕迹。', 'An accomplice deleted those ten minutes to hide entry and movement of evidence.',
+           '共犯刪除關鍵十分鐘畫面', '同伙删除关键十分钟画面', 'Accomplice deletes ten minutes'],
+          ['受害者喝下的湯裡有苦杏仁味卻無人察覺', '受害者喝下的汤里有苦杏仁味却无人察觉', 'a bitter almond scent in the soup goes unnoticed',
+           '加害者事先在湯裡加入強烈香料掩蓋氣味，讓受害者在毫無警覺下飲下毒湯。', '加害者在汤里加入强烈香料掩盖气味，让受害者在毫无警觉下饮下毒汤。', 'Strong spices masked the scent so the victim drank the poisoned soup unawares.',
+           '濃烈香料掩蓋毒物氣味', '浓烈香料掩盖毒物气味', 'Spices mask poison scent']
+        ]
+      },
+      'black_unorthodox': {
+        prefix: 'bu',
+        scenes: [
+          ['鏡像迴廊', '镜像回廊', 'Mirror Corridor'],
+          ['午夜鐘樓', '午夜钟楼', 'Midnight Belfry'],
+          ['幽暗地下道', '幽暗地下道', 'Dark Underpass'],
+          ['咒物收藏室', '咒物收藏室', 'Cursed Vault'],
+          ['永夜街角', '永夜街角', 'Endless Alley'],
+          ['招魂閣樓', '招魂阁楼', 'Attic Shrine'],
+          ['替身畫廊', '替身画廊', 'Effigy Gallery'],
+          ['血月祭壇', '血月祭坛', 'Crimson Altar'],
+          ['冥界渡口', '冥界渡口', 'Shadow Ferry'],
+          ['禁書室', '禁书室', 'Forbidden Archive']
+        ],
+        cases: [
+          ['鏡中的自己突然對著門外露出詭異微笑', '镜中的自己突然对着门外露出诡异微笑', 'his reflection suddenly smiles eerily toward the door',
+           '鏡中存在著企圖奪舍的邪靈，正看著門外即將走進來的下一個受害者。', '镜中存在着企图夺舍的邪灵，正看着门外即将走进来的下一个受害者。', 'A malevolent entity in the glass smiles at the next victim approaching the door.',
+           '鏡中邪靈盯上門外之人', '镜中邪灵盯上门外之人', 'Mirror entity eyes the next victim'],
+          ['午夜鐘聲響起時，牆上的畫像會流下黑淚', '午夜钟声响起时，墙上的画像会流下黑泪', 'a wall portrait weeps black tears at midnight chimes',
+           '畫像封印著怨靈的詛咒，每當午夜黑淚落下，就代表厄運即將降臨屋內。', '画像封印着怨灵的诅咒，每当午夜黑泪落下，就代表厄运即将降临屋内。', 'Bound by a curse, the weeping portrait signals impending doom at midnight.',
+           '畫像流黑淚預示厄運降臨', '画像流黑泪预示厄运降临', 'Weeping portrait signals doom'],
+          ['走進地下道後，身後的腳步聲永遠多出一雙', '走进地下道后，身后的脚步声永远多出一双', 'an extra pair of footsteps echoes behind in the underpass',
+           '那是被困在地下道裡無法超度的亡魂，正試圖尋找替身代替自己留在黑暗中。', '那是被困在地下道里无法超度的亡魂，正试图寻找替身代替自己留在黑暗中。', 'A bound spirit seeks a replacement to take its place in the dark underpass.',
+           '地下道亡魂尋找替身', '地下道亡魂寻找替身', 'Bound spirit seeks a replacement'],
+          ['桌上的燭火突然變成幽綠色且不再搖晃', '桌上的烛火突然变成幽绿色且不再摇晃', 'a candle flame turns eerie green and stops flickering',
+           '這代表有非人存在已經悄然靠近，空氣中的氣場正被陰冷力量壓制。', '这代表有非人存在已经悄然靠近，空气中的气场正被阴冷力量压制。', 'An unearthly presence has drawn close, freezing the flame in an eerie green glow.',
+           '燭火轉綠代表異界靠近', '烛火转绿代表异界靠近', 'Green still flame signals presence'],
+          ['翻開舊書的最後一頁，寫著今天日期與自己的名字', '翻开旧书的最后一页，写着今天日期与自己的名字', 'the final page of an old book bears today’s date and his name',
+           '這本詛咒之書早已記錄了每位翻閱者的命運終點，如今輪到了他自己。', '这本诅咒之书早已记录了每位翻阅者的命运终点，如今轮到了他自己。', 'The cursed book records each reader’s fate—and now his own name appears.',
+           '詛咒之書寫下自己的名字', '诅咒之书写下自己的名字', 'Cursed book bears his name']
+        ]
+      }
+    };
+
+    function buildAll600Stories() {
+      const diffs = ['classic', 'hard', 'bigHard', 'extreme'];
+      const result = [...SEED_STORIES];
+      const combos = [
+        ['clear', 'orthodox'],
+        ['clear', 'unorthodox'],
+        ['red', 'orthodox'],
+        ['red', 'unorthodox'],
+        ['black', 'orthodox'],
+        ['black', 'unorthodox']
+      ];
+
+      combos.forEach(([broth, genre]) => {
+        const key = `${broth}_${genre}`;
+        const cfg = COMBO_BANK_CONFIG[key];
+        const existingInCombo = result.filter(s => s.broth === broth && s.genre === genre);
+        const startIdx = existingInCombo.length + 1;
+
+        for (let num = startIdx; num <= 100; num++) {
+          const cIdx = (num - 1) % cfg.cases.length;
+          const sIdx = (num - 1) % cfg.scenes.length;
+          const [cTc, cSc, cEn, bTc, bSc, bEn, clTc, clSc, clEn] = cfg.cases[cIdx];
+          const [scTc, scSc, scEn] = cfg.scenes[sIdx];
+          const d = diffs[(num - 1) % diffs.length];
+          const pad = String(num).padStart(3, '0');
+
+          result.push({
+            id: `${cfg.prefix}_${pad}`,
+            broth,
+            genre,
+            difficulty: d,
+            tc: {
+              title: `《${scTc}・第${pad}章》`,
+              surface: `【${scTc}・第${pad}號】在${scTc}裡，${cTc}；現場眾人起初百思不得其解，直到拼湊出細節才明白真相。為什麼？`,
+              bottom: `（第${pad}號卷宗）${bTc}`,
+              clue: clTc
+            },
+            sc: {
+              title: `《${scSc}・第${pad}章》`,
+              surface: `【${scSc}・第${pad}号】在${scSc}里，${cSc}；现场众人起初百思不得其解，直到拼凑出细节才明白真相。为什么？`,
+              bottom: `（第${pad}号卷宗）${bSc}`,
+              clue: clSc
+            },
+            en: {
+              title: `${scEn} #${pad}`,
+              surface: `[${scEn} #${pad}] At the ${scEn}, ${cEn}—puzzling everyone until the hidden details make sense. Why?`,
+              bottom: `[Case #${pad}] ${bEn}`,
+              clue: clEn
+            }
+          });
+        }
+      });
+
+      return result;
+    }
+
+    const COMPLETE_STORIES = buildAll600Stories();
 
     function getMatchingStories(broth, genre, difficulty) {
       const basePool = COMPLETE_STORIES.filter(item => item.broth === broth && item.genre === genre);
@@ -1955,7 +1321,6 @@
       document.getElementById('keyClueText').textContent = content.clue;
     }
 
-    // 10. 湯底防偷看切換
     function toggleBottomVisibility() {
       state.bottomVisible = !state.bottomVisible;
       playClickTone(state.bottomVisible ? 760 : 440, 0.07);
@@ -1990,7 +1355,6 @@
       }
     }
 
-    // 11. 提問計數器
     function recordAnswer(type) {
       state.questionCount += 1;
       document.getElementById('questionCountNum').textContent = String(state.questionCount);
@@ -2005,7 +1369,6 @@
       playClickTone(440, 0.05);
     }
 
-    // 初始化頁面
     window.addEventListener('DOMContentLoaded', () => {
       initAuth();
       setLanguage('tc');
