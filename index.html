@@ -106,6 +106,33 @@
 
 <body class="aqua-bg-pattern min-h-screen flex flex-col justify-between selection:bg-gold selection:text-abyss">
 
+  <!-- ==================== 設備驗證密碼遮罩 ==================== -->
+  <div id="authGate" class="fixed inset-0 z-50 bg-abyss/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-gold-card rounded-3xl w-full max-w-sm p-6 space-y-4 border-gold/60 shadow-gold-strong fade-slide-up text-center">
+      <div class="space-y-1">
+        <p class="text-[11px] font-mono tracking-widest text-gold/80">AQUA BARK 海櫞 • ACCESS</p>
+        <h2 class="font-serifDisplay text-xl font-bold text-gold-light">設備驗證</h2>
+        <p class="text-xs text-slate-300/85">請輸入驗證密碼以進入海龜湯奇案（重新開啟分頁需再次驗證）</p>
+      </div>
+
+      <div class="space-y-2 text-left">
+        <input id="tokenInput"
+               type="password"
+               autocomplete="off"
+               placeholder="請輸入驗證碼"
+               onkeydown="if (event.key === 'Enter') checkToken()"
+               class="w-full px-3.5 py-2.5 rounded-xl bg-deepsea/90 border border-gold/35 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold transition" />
+        <p id="authError" class="hidden text-xs text-rose-300 font-medium">
+          驗證碼錯誤，請重新確認後再試。
+        </p>
+      </div>
+
+      <button type="button" onclick="checkToken()" class="btn-champagne w-full py-3 rounded-xl text-sm tracking-wider">
+        確認驗證
+      </button>
+    </div>
+  </div>
+
   <!-- 背景裝飾水波紋 SVG -->
   <div class="fixed inset-0 pointer-events-none opacity-20 z-0 overflow-hidden">
     <svg class="w-full h-full" viewBox="0 0 800 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -478,6 +505,86 @@
 
   <!-- ==================== 核心邏輯與 30 種組合題庫引擎 ==================== -->
   <script>
+    // ---------------- 設備驗證密碼設定（關閉分頁或重新開啟一律需重新驗證） ----------------
+    const VALID_TOKENS = ["aqua-bark-k9m4-p7x2-v8q5-07"];
+    const AUTH_STORAGE_KEY = "aquabark_token";
+
+    function getUrlParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function lockAuthGate(clearError = true) {
+      try {
+        sessionStorage.removeItem(AUTH_STORAGE_KEY);
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+      } catch (e) {}
+
+      const gate = document.getElementById("authGate");
+      const inputDom = document.getElementById("tokenInput");
+      const errDom = document.getElementById("authError");
+
+      if (gate) gate.classList.remove("hidden");
+      if (inputDom) inputDom.value = "";
+      if (errDom && clearError) errDom.classList.add("hidden");
+    }
+
+    function stripTokenFromUrl() {
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("token")) {
+          url.searchParams.delete("token");
+          const nextSearch = url.searchParams.toString();
+          const nextUrl = url.pathname + (nextSearch ? "?" + nextSearch : "") + url.hash;
+          window.history.replaceState({}, document.title, nextUrl);
+        }
+      } catch (e) {}
+    }
+
+    function unlockAuthGate() {
+      const gate = document.getElementById("authGate");
+      const errDom = document.getElementById("authError");
+      if (gate) gate.classList.add("hidden");
+      if (errDom) errDom.classList.add("hidden");
+      stripTokenFromUrl();
+    }
+
+    function checkToken() {
+      const inputDom = document.getElementById("tokenInput");
+      const errDom = document.getElementById("authError");
+      const typedToken = (inputDom && inputDom.value ? inputDom.value : "").trim();
+      const urlToken = (getUrlParam("token") || "").trim();
+      const candidateToken = typedToken || urlToken;
+
+      if (VALID_TOKENS.includes(candidateToken)) {
+        unlockAuthGate();
+      } else {
+        if (errDom) errDom.classList.remove("hidden");
+      }
+    }
+
+    function initAuth() {
+      lockAuthGate(true);
+
+      const urlTk = (getUrlParam("token") || "").trim();
+      if (!urlTk) return;
+
+      if (VALID_TOKENS.includes(urlTk)) {
+        unlockAuthGate();
+      } else {
+        const errDom = document.getElementById("authError");
+        if (errDom) errDom.classList.remove("hidden");
+      }
+    }
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        initAuth();
+      }
+    });
+    window.addEventListener("pagehide", () => lockAuthGate(true));
+    window.addEventListener("beforeunload", () => lockAuthGate(true));
+
     // 1. 路徑顯示處理
     (function initRouteDisplay() {
       const path = window.location.pathname;
@@ -1228,6 +1335,7 @@
 
     // 初始化頁面
     window.addEventListener('DOMContentLoaded', () => {
+      initAuth();
       setLanguage('tc');
       selectBroth('clear');
       selectGenre('orthodox');
